@@ -78,6 +78,15 @@ class DrivenTestCase: XCTestCase {
     func matchFace() { allowFaceIDIfAsked(); sleep(2); notify_post("com.apple.BiometricKit_Sim.pearl.match") }
     func rejectFace() { sleep(2); notify_post("com.apple.BiometricKit_Sim.pearl.nomatch") }
 
+    /// The lock screen starts Face ID by itself, and its overlay swallows keypad
+    /// taps: fail the scan and close the prompt before typing a PIN.
+    func declineFace() {
+        rejectFace()
+        let cancel = springboard.buttons["Cancel"].firstMatch
+        if cancel.waitForExistence(timeout: 4) { cancel.tap() }
+        sleep(1)
+    }
+
     // MARK: Common paths
 
     func openSecuritySettings() {

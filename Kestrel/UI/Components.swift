@@ -95,12 +95,7 @@ struct RecoveryWordsGrid: View {
     var body: some View {
         Group {
             if isCaptured {
-                Label("Hidden while the screen is being recorded or shared.", systemImage: "eye.slash.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 120)
-                    .padding()
-                    .surface(cornerRadius: Theme.Radius.s)
+                CaptureHiddenNote()
             } else {
                 grid
             }
@@ -108,10 +103,11 @@ struct RecoveryWordsGrid: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.userDidTakeScreenshotNotification)) { _ in
             screenshotTaken = true
         }
-        .alert("Delete that screenshot", isPresented: $screenshotTaken) {
-            Button("OK") {}
+        // Resolved with `tr`: a system alert follows the phone's language, not the one chosen in Settings.
+        .alert(Text(verbatim: tr("Delete that screenshot")), isPresented: $screenshotTaken) {
+            Button { } label: { Text(verbatim: tr("OK")) }
         } message: {
-            Text("A picture of your recovery phrase is now in Photos, where other apps and backups can reach it. Delete it there and from Recently Deleted, and keep the words on paper.")
+            Text(verbatim: tr("A picture of your recovery phrase is now in Photos, where other apps and backups can reach it. Delete it there and from Recently Deleted, and keep the words on paper."))
         }
     }
 
@@ -123,8 +119,10 @@ struct RecoveryWordsGrid: View {
                     Text("\(index + 1)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
-                        .frame(width: 20, alignment: .trailing)
-                    Text(word).font(.body.weight(.semibold))
+                        // Grows with the text size: a fixed 20 pt wrapped "12" onto two lines.
+                        .frame(minWidth: 20, alignment: .trailing)
+                        .fixedSize()
+                    Text(word).font(.body.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 12)
@@ -132,6 +130,121 @@ struct RecoveryWordsGrid: View {
                 .surface(cornerRadius: Theme.Radius.s)
             }
         }
+    }
+}
+
+/// Stands in for recovery words while the screen is recorded, mirrored or shared.
+struct CaptureHiddenNote: View {
+    var body: some View {
+        Label("Hidden while the screen is being recorded or shared.", systemImage: "eye.slash.fill")
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, minHeight: 120)
+            .padding()
+            .surface(cornerRadius: Theme.Radius.s)
+    }
+}
+
+/// A tinted note inside a screen: a warning to read, or what just went wrong.
+struct NoticeBanner: View {
+    let text: Text
+    var symbol = "exclamationmark.triangle.fill"
+    var tint = Theme.Palette.warning
+
+    init(_ text: Text, symbol: String = "exclamationmark.triangle.fill", tint: Color = Theme.Palette.warning) {
+        self.text = text
+        self.symbol = symbol
+        self.tint = tint
+    }
+
+    var body: some View {
+        Label {
+            text.foregroundStyle(Theme.Palette.textPrimary)
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(tint)
+        }
+        .font(.subheadline)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(tint.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.m))
+    }
+}
+
+/// The big round symbol at the top of a result or a step: sent, ready, working.
+struct StatusBadge: View {
+    let symbol: String
+    let tint: Color
+    var spinning = false
+
+    var body: some View {
+        ZStack {
+            Circle().fill(tint.opacity(0.14))
+            if spinning {
+                ProgressView().controlSize(.large).tint(tint)
+            } else {
+                Image(systemName: symbol)
+                    .font(.system(size: 38, weight: .semibold))
+                    .foregroundStyle(tint)
+                    .symbolEffect(.bounce, value: symbol)
+            }
+        }
+        .frame(width: 96, height: 96)
+        .accessibilityHidden(true)
+    }
+}
+
+/// A page title set in the content, where a long translation wraps. A large
+/// navigation title truncates instead ("Восстановить коше…").
+struct ScreenTitle: View {
+    let title: LocalizedStringKey
+    init(_ title: LocalizedStringKey) { self.title = title }
+
+    var body: some View {
+        Text(title)
+            .font(.largeTitle.bold())
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A button's title, with a spinner beside it while its work runs.
+struct BusyLabel: View {
+    let title: LocalizedStringKey
+    let busy: Bool
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if busy { ProgressView().tint(.white) }
+            Text(title)
+        }
+    }
+}
+
+/// A centred step of first-run setup: badge, title and text up top, buttons pinned below.
+struct StepLayout<Content: View, Actions: View>: View {
+    @ViewBuilder let content: Content
+    @ViewBuilder let actions: Actions
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) { content }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.xl)
+                .padding(.top, 56)
+                .padding(.bottom, 24)
+                .readableWidth()
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 10) { actions }
+                .padding(.horizontal, Theme.Spacing.xl)
+                .padding(.vertical, 8)
+                .readableWidth()
+                .background(Theme.Palette.background)
+        }
+        .frame(maxHeight: Theme.Layout.stepMaxHeight)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.Palette.background.ignoresSafeArea())
     }
 }
 

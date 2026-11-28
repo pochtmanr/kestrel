@@ -1,98 +1,21 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Waiting for" : {
+    ".%@" : {},
+    "· %@" : {},
+    "%@" : {},
+    "%@ %@ less than requested" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ожидаем"
+            "value" : "На %1$@ %2$@ меньше запрошенного"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "等待收款"
-          }
-        }
-      }
-    },
-    "Ready to receive" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Готов к приёму"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "可以收款"
-          }
-        }
-      }
-    },
-    "Listening · checked %@ ago" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Следим · проверено %@ назад"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在留意 · %@前已检查"
-          }
-        }
-      }
-    },
-    "Listening for payments, last checked %@ ago" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Следим за платежами, последняя проверка %@ назад"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在留意收款，上次检查在 %@前"
-          }
-        }
-      }
-    },
-    "Not checking · your code still works" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверка недоступна · код по-прежнему работает"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂时无法检查 · 收款码仍然可用"
-          }
-        }
-      }
-    },
-    "Tap to show the code" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нажмите, чтобы показать код"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "轻点显示收款码"
+            "value" : "比请求金额少 %1$@ %2$@"
           }
         }
       }
@@ -113,73 +36,6 @@
         }
       }
     },
-    "%@ %@ less than requested" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "На %1$@ %2$@ меньше запрошенного"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "比请求金额少 %1$@ %2$@"
-          }
-        }
-      }
-    },
-    "Received now" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Только что получено"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "刚刚收到"
-          }
-        }
-      }
-    },
-    "Expanded" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Развёрнуто"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已展开"
-          }
-        }
-      }
-    },
-    "Collapsed" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Свёрнуто"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已收起"
-          }
-        }
-      }
-    },
-    ".%@" : {},
-    "· %@" : {},
-    "%@" : {},
     "%@ %@ USDT" : {
       "localizations" : {
         "en" : {
@@ -386,6 +242,29 @@
         }
       }
     },
+    "%@ shows the %@ price, chart and alerts. It can't hold, send or receive %@." : {
+      "comment" : "On a price-only coin's screen. The first value is the app name, the second and third are the coin name (Bitcoin).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ shows the %2$@ price, chart and alerts. It can't hold, send or receive %3$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ показывает цену %2$@, график и ценовые оповещения. Хранить, отправлять и получать %3$@ в приложении нельзя."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 只显示 %2$@ 的价格、图表和价格提醒，无法存放、发送或接收 %3$@。"
+          }
+        }
+      }
+    },
     "%@%@" : {
       "localizations" : {
         "en" : {
@@ -398,6 +277,8 @@
     },
     "%lld" : {},
     "%lld active" : {
+      "comment" : "A tooltip that describes the number of active price alerts for a given coin.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -411,9 +292,7 @@
             "value" : "%lld 个进行中"
           }
         }
-      },
-      "comment" : "A tooltip that describes the number of active price alerts for a given coin.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "%lld days" : {
       "localizations" : {
@@ -856,6 +735,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "首次转账费用更高"
+          }
+        }
+      }
+    },
+    "A picture of your recovery phrase is now in Photos, where other apps and backups can reach it. Delete it there and from Recently Deleted, and keep the words on paper." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимок вашей фразы восстановления теперь в «Фото», где до него могут добраться другие приложения и резервные копии. Удалите его там и из альбома «Недавно удалённые», а слова храните на бумаге."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的助记词截图现已保存在“照片”中，其他 App 和备份都可能读取到它。请在“照片”和“最近删除”中将其删除，并把助记词抄写在纸上保存。"
           }
         }
       }
@@ -1381,6 +1276,8 @@
       }
     },
     "All-time low" : {
+      "comment" : "A label for the lowest price of a cryptocurrency.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -1394,9 +1291,7 @@
             "value" : "历史最低价"
           }
         }
-      },
-      "comment" : "A label for the lowest price of a cryptocurrency.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Allocation hidden" : {
       "localizations" : {
@@ -1561,6 +1456,8 @@
       }
     },
     "Avg. volume (24h)" : {
+      "comment" : "The same distinction for an average over the range.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -1574,11 +1471,11 @@
             "value" : "平均成交量（24 小时）"
           }
         }
-      },
-      "comment" : "The same distinction for an average over the range.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Avg. weekly volume" : {
+      "comment" : "The same distinction for an average over the range.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -1592,9 +1489,7 @@
             "value" : "平均周成交量"
           }
         }
-      },
-      "comment" : "The same distinction for an average over the range.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Back" : {
       "localizations" : {
@@ -1746,6 +1641,22 @@
         }
       }
     },
+    "By continuing you agree to the [Terms of Use](https://kastrel.xyz/terms/) and [Privacy Policy](https://kastrel.xyz/privacy/), and confirm that you are 18 or older." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжая, вы принимаете [Условия использования](https://kastrel.xyz/ru/terms/) и [Политику конфиденциальности](https://kastrel.xyz/ru/privacy/) и подтверждаете, что вам исполнилось 18 лет."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续即表示你同意[使用条款](https://kastrel.xyz/zh/terms/)和[隐私政策](https://kastrel.xyz/zh/privacy/)，并确认你已年满 18 周岁。"
+          }
+        }
+      }
+    },
     "Camera access is off" : {
       "localizations" : {
         "ru" : {
@@ -1774,24 +1685,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法检查新的收款"
-          }
-        }
-      }
-    },
-    "Can't restore" : {
-      "comment" : "A title for an alert that can't restore a wallet.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось восстановить"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法恢复"
           }
         }
       }
@@ -1944,6 +1837,7 @@
     },
     "Checked %@ ago" : {
       "comment" : "A label that shows how long ago the app last checked for incoming payments.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
@@ -2009,6 +1903,8 @@
       }
     },
     "Circulating supply" : {
+      "comment" : "A label for the circulating supply of a cryptocurrency.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -2022,9 +1918,7 @@
             "value" : "流通量"
           }
         }
-      },
-      "comment" : "A label for the circulating supply of a cryptocurrency.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Clear address" : {
       "localizations" : {
@@ -2134,6 +2028,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "收款币种"
+          }
+        }
+      }
+    },
+    "Collapsed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свёрнуто"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已收起"
           }
         }
       }
@@ -2430,6 +2340,22 @@
         }
       }
     },
+    "Couldn't save the PIN. Try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить PIN-код. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法保存 PIN 码，请重试。"
+          }
+        }
+      }
+    },
     "Counterparty" : {
       "comment" : "A section that displays the counterparty's address.",
       "isCommentAutoGenerated" : true,
@@ -2444,22 +2370,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "对方"
-          }
-        }
-      }
-    },
-    "By continuing you agree to the [Terms of Use](https://kastrel.xyz/terms/) and [Privacy Policy](https://kastrel.xyz/privacy/), and confirm that you are 18 or older." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжая, вы принимаете [Условия использования](https://kastrel.xyz/ru/terms/) и [Политику конфиденциальности](https://kastrel.xyz/ru/privacy/) и подтверждаете, что вам исполнилось 18 лет."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续即表示你同意[使用条款](https://kastrel.xyz/zh/terms/)和[隐私政策](https://kastrel.xyz/zh/privacy/)，并确认你已年满 18 周岁。"
           }
         }
       }
@@ -2630,6 +2540,22 @@
         }
       }
     },
+    "Delete that screenshot" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалите этот снимок экрана"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请删除这张截图"
+          }
+        }
+      }
+    },
     "Destination address" : {
       "localizations" : {
         "ru" : {
@@ -2730,6 +2656,22 @@
         }
       }
     },
+    "Don't copy this address" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не копируйте этот адрес"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不要复制这个地址"
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "The text of a button that dismisses a sheet.",
       "isCommentAutoGenerated" : true,
@@ -2792,6 +2734,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启用"
+          }
+        }
+      }
+    },
+    "Enable %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用%@"
           }
         }
       }
@@ -2998,20 +2956,18 @@
         }
       }
     },
-    "Enter your 12 or 24 words separated by spaces. %lld entered." : {
-      "comment" : "A description of the recovery phrase field, indicating the number of words entered.",
-      "isCommentAutoGenerated" : true,
+    "Enter your current PIN" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Введите 12 или 24 слова через пробел. Введено: %lld."
+            "value" : "Введите текущий PIN-код"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请输入 12 或 24 个单词，用空格分隔。已输入 %lld 个。"
+            "value" : "输入当前 PIN 码"
           }
         }
       }
@@ -3049,6 +3005,8 @@
       }
     },
     "Expand chart" : {
+      "comment" : "A button that expands the chart.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -3062,9 +3020,23 @@
             "value" : "展开图表"
           }
         }
-      },
-      "comment" : "A button that expands the chart.",
-      "isCommentAutoGenerated" : true
+      }
+    },
+    "Expanded" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Развёрнуто"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已展开"
+          }
+        }
+      }
     },
     "Explains network fees" : {
       "localizations" : {
@@ -3344,6 +3316,22 @@
         }
       }
     },
+    "Hidden while the screen is being recorded or shared." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыто, пока экран записывается или транслируется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕正在录制或共享时已隐藏。"
+          }
+        }
+      }
+    },
     "Hide balances" : {
       "comment" : "A button that hides the user's balances.",
       "isCommentAutoGenerated" : true,
@@ -3460,22 +3448,6 @@
         }
       }
     },
-    "I've written down my recovery phrase" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Я записал фразу восстановления"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我已抄下助记词"
-          }
-        }
-      }
-    },
     "In" : {
       "localizations" : {
         "ru" : {
@@ -3558,6 +3530,22 @@
         }
       }
     },
+    "It isn't %@, an address from your history, but it starts or ends the same way. Scammers make such lookalikes. Compare the full address with the one you were given." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это не %@ из вашей истории, но адрес начинается или заканчивается так же. Мошенники создают такие похожие адреса. Сверьте адрес целиком с тем, который вам дали."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它不是你记录中的 %@，但开头或结尾相同。骗子会生成这类相似地址。请将完整地址与对方提供的地址逐一比对。"
+          }
+        }
+      }
+    },
     "Kastrel couldn't reach the TRON network. Nothing was sent. Check your connection and try again." : {
       "localizations" : {
         "ru" : {
@@ -3608,6 +3596,7 @@
     },
     "Last checked %@ ago" : {
       "comment" : "A label that describes the time since the last refresh.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
@@ -3636,6 +3625,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "浅色"
+          }
+        }
+      }
+    },
+    "Listening · checked %@ ago" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следим · проверено %@ назад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在留意 · %@前已检查"
+          }
+        }
+      }
+    },
+    "Listening for payments, last checked %@ ago" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следим за платежами, последняя проверка %@ назад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在留意收款，上次检查在 %@前"
           }
         }
       }
@@ -3785,6 +3806,8 @@
       }
     },
     "Lowest" : {
+      "comment" : "Label for the lowest price in the chart.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -3798,9 +3821,7 @@
             "value" : "最低"
           }
         }
-      },
-      "comment" : "Label for the lowest price in the chart.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Main wallet" : {
       "localizations" : {
@@ -4130,6 +4151,29 @@
         }
       }
     },
+    "Never send %@ to your %@ address. It is a TRON address, and the coins would be lost." : {
+      "comment" : "A warning on a price-only coin's screen. The first value is the coin name (Bitcoin), the second is the app name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Never send %1$@ to your %2$@ address. It is a TRON address, and the coins would be lost."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Никогда не отправляйте %1$@ на свой адрес в %2$@. Это адрес в сети TRON, и монеты будут потеряны."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切勿把 %1$@ 转到你的 %2$@ 地址。这是 TRON 网络的地址，转入的币将会丢失。"
+          }
+        }
+      }
+    },
     "Never share these words. %@ support will never ask for them, and we can't recover them for you." : {
       "localizations" : {
         "ru" : {
@@ -4142,6 +4186,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切勿向任何人透露这些单词。%@ 客服绝不会索要，我们也无法替你找回。"
+          }
+        }
+      }
+    },
+    "New address" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый адрес"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新地址"
           }
         }
       }
@@ -4297,6 +4357,8 @@
       }
     },
     "not available" : {
+      "comment" : "Text to display when a value is not available.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -4310,9 +4372,23 @@
             "value" : "暂无数据"
           }
         }
-      },
-      "comment" : "Text to display when a value is not available.",
-      "isCommentAutoGenerated" : true
+      }
+    },
+    "Not checking · your code still works" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка недоступна · код по-прежнему работает"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂时无法检查 · 收款码仍然可用"
+          }
+        }
+      }
     },
     "Not enough" : {
       "localizations" : {
@@ -4737,6 +4813,8 @@
       }
     },
     "Opens the chart full screen with volume" : {
+      "comment" : "Accessibility hint for expanding the chart.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -4750,9 +4828,7 @@
             "value" : "全屏打开图表并显示成交量"
           }
         }
-      },
-      "comment" : "Accessibility hint for expanding the chart.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Opens TRON" : {
       "localizations" : {
@@ -4946,22 +5022,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "粘贴地址"
-          }
-        }
-      }
-    },
-    "Paste from clipboard" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставить из буфера обмена"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从剪贴板粘贴"
           }
         }
       }
@@ -5246,6 +5306,57 @@
         }
       }
     },
+    "Price only" : {
+      "comment" : "Marks a coin the app shows the price of but the wallet can't hold (Bitcoin).",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только цена"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅看价格"
+          }
+        }
+      }
+    },
+    "price only" : {
+      "comment" : "VoiceOver: part of a coin row's description, for a coin the wallet can't hold.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "только цена"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅看价格"
+          }
+        }
+      }
+    },
+    "Price tracking" : {
+      "comment" : "What a price-only coin is used for in the app.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отслеживание цены"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关注价格"
+          }
+        }
+      }
+    },
     "Price unavailable" : {
       "comment" : "A text that appears when the price of a cryptocurrency is unavailable.",
       "isCommentAutoGenerated" : true,
@@ -5399,6 +5510,8 @@
       }
     },
     "Rank" : {
+      "comment" : "A label for the ranking of a cryptocurrency.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -5412,9 +5525,7 @@
             "value" : "排名"
           }
         }
-      },
-      "comment" : "A label for the ranking of a cryptocurrency.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Re-arm" : {
       "localizations" : {
@@ -5476,6 +5587,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "充足"
+          }
+        }
+      }
+    },
+    "Ready to receive" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готов к приёму"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以收款"
           }
         }
       }
@@ -5636,6 +5763,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%3$@ 收到来自 %2$@ 的 %1$@ USDT（TRON）"
+          }
+        }
+      }
+    },
+    "Received now" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только что получено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刚刚收到"
           }
         }
       }
@@ -5833,6 +5976,7 @@
       }
     },
     "Requesting" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -5978,6 +6122,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存提醒"
+          }
+        }
+      }
+    },
+    "Scammers send tiny transfers from addresses that look like ones you use, hoping you'll copy the wrong one. Take addresses from the person you're paying, not from here." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мошенники отправляют крошечные переводы с адресов, похожих на те, которыми вы пользуетесь, в расчёте на то, что вы скопируете не тот адрес. Берите адрес у того, кому платите, а не отсюда."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "骗子会从与你常用地址相似的地址发来极小额转账，希望你复制到错误的地址。请向收款人索取地址，不要从这里复制。"
           }
         }
       }
@@ -6342,6 +6502,23 @@
         }
       }
     },
+    "Set a price alert" : {
+      "comment" : "Button on a price-only coin's screen that opens its price alerts.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настроить оповещение о цене"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置价格提醒"
+          }
+        }
+      }
+    },
     "Set amount" : {
       "localizations" : {
         "ru" : {
@@ -6427,6 +6604,8 @@
       }
     },
     "Show less" : {
+      "comment" : "A button title that shows less information.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -6440,11 +6619,11 @@
             "value" : "收起"
           }
         }
-      },
-      "comment" : "A button title that shows less information.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Show more" : {
+      "comment" : "A button that shows more information.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -6458,9 +6637,7 @@
             "value" : "显示更多"
           }
         }
-      },
-      "comment" : "A button that shows more information.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Show recovery phrase" : {
       "comment" : "Button to reveal the user's recovery phrase.",
@@ -6579,6 +6756,8 @@
       }
     },
     "Shows this period on the chart" : {
+      "comment" : "Accessibility hint for a button that shows a performance period on a chart.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -6592,9 +6771,7 @@
             "value" : "在图表上显示这一时段"
           }
         }
-      },
-      "comment" : "Accessibility hint for a button that shows a performance period on a chart.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Shows your address and QR code" : {
       "localizations" : {
@@ -6838,6 +7015,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跟随系统"
+          }
+        }
+      }
+    },
+    "Tap to show the code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы показать код"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点显示收款码"
           }
         }
       }
@@ -7186,6 +7379,22 @@
         }
       }
     },
+    "The network returned a transfer that doesn't match the one you confirmed. Nothing was signed or sent." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеть вернула перевод, который не совпадает с тем, что вы подтвердили. Ничего не подписано и не отправлено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网络返回的转账与你确认的不一致。未签名，也未发送。"
+          }
+        }
+      }
+    },
     "The network stopped answering after the transfer was sent to it. It may still go through. Check Activity before you send again, so you don't pay twice." : {
       "localizations" : {
         "ru" : {
@@ -7352,6 +7561,22 @@
         }
       }
     },
+    "There's no earlier transfer to this address in your history. Check every character." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В вашей истории нет переводов на этот адрес. Проверьте каждый символ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的记录中没有向该地址的转账。请逐个字符核对。"
+          }
+        }
+      }
+    },
     "There's nothing to paste. Copy an address first." : {
       "localizations" : {
         "ru" : {
@@ -7364,6 +7589,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有可粘贴的内容。请先复制一个地址。"
+          }
+        }
+      }
+    },
+    "This address looks like another one" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот адрес похож на другой"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个地址与另一个地址相似"
           }
         }
       }
@@ -7566,6 +7807,22 @@
         }
       }
     },
+    "Too many attempts. Try again in %@." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком много попыток. Повторите через %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尝试次数过多，请在 %@ 后再试。"
+          }
+        }
+      }
+    },
     "Top counterparties" : {
       "localizations" : {
         "ru" : {
@@ -7633,6 +7890,8 @@
       }
     },
     "Total supply" : {
+      "comment" : "A label for the total supply of a cryptocurrency.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -7646,9 +7905,7 @@
             "value" : "总供应量"
           }
         }
-      },
-      "comment" : "A label for the total supply of a cryptocurrency.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Transaction ID" : {
       "localizations" : {
@@ -7933,6 +8190,8 @@
       }
     },
     "TRX pays the network fee for every USDT transfer, about 7–14 TRX each. Sending TRX itself isn't supported yet." : {
+      "comment" : "A description of the fees for sending TRX and USDT.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -7946,9 +8205,7 @@
             "value" : "每笔 USDT 转账的网络手续费都用 TRX 支付，每笔约 7–14 TRX。目前暂不支持发送 TRX 本身。"
           }
         }
-      },
-      "comment" : "A description of the fees for sending TRX and USDT.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "TRX pays the network fee when you send USDT: about 7–14 TRX per transfer. When withdrawing from an exchange, choose the TRON (TRX) network." : {
       "localizations" : {
@@ -8312,6 +8569,8 @@
       }
     },
     "Volume" : {
+      "comment" : "The name of the volume of a price chart.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -8325,9 +8584,7 @@
             "value" : "成交量"
           }
         }
-      },
-      "comment" : "The name of the volume of a price chart.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Volume (24h)" : {
       "localizations" : {
@@ -8341,6 +8598,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "成交量（24 小时）"
+          }
+        }
+      }
+    },
+    "Waiting for" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидаем"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待收款"
           }
         }
       }
@@ -8464,6 +8737,8 @@
       }
     },
     "Weekly volume on Kraken" : {
+      "comment" : "A description of the volume of a cryptocurrency over a week.",
+      "isCommentAutoGenerated" : true,
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -8477,9 +8752,7 @@
             "value" : "Kraken 周成交量"
           }
         }
-      },
-      "comment" : "A description of the volume of a cryptocurrency over a week.",
-      "isCommentAutoGenerated" : true
+      }
     },
     "Welcome back" : {
       "localizations" : {
@@ -8907,6 +9180,764 @@
         }
       }
     },
+    "I've written them down" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слова записаны"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我已抄写好"
+          }
+        }
+      }
+    },
+    "Next, you'll confirm three of the words." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дальше нужно будет подтвердить три слова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接下来需要确认其中三个单词。"
+          }
+        }
+      }
+    },
+    "Creating your wallet…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создаём кошелёк…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在创建钱包…"
+          }
+        }
+      }
+    },
+    "Couldn't create a wallet on this device." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось создать кошелёк на этом устройстве."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法在此设备上创建钱包。"
+          }
+        }
+      }
+    },
+    "Check your backup" : {
+      "comment" : "Title of the step where the user picks three of their recovery words to prove they wrote them down.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка записи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "核对备份"
+          }
+        }
+      }
+    },
+    "Word %lld" : {
+      "comment" : "The position of a recovery word in the phrase, e.g. Word 7.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слово %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 个单词"
+          }
+        }
+      }
+    },
+    "Tap the word you wrote down in this place." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите слово, которое записано у вас под этим номером."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请点选你抄写在这个位置的单词。"
+          }
+        }
+      }
+    },
+    "That isn't word %lld. Check what you wrote down." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это не слово №%lld. Сверьтесь со своей записью."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不是第 %lld 个单词。请对照你抄写的内容。"
+          }
+        }
+      }
+    },
+    "Show the words again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать слова ещё раз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再看一遍单词"
+          }
+        }
+      }
+    },
+    "Question %lld of %lld" : {
+      "comment" : "Accessibility label for the progress through the three backup questions.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question %1$lld of %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вопрос %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 题，共 %2$lld 题"
+          }
+        }
+      }
+    },
+    "Saving your wallet…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняем кошелёк…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在保存钱包…"
+          }
+        }
+      }
+    },
+    "All three words match." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все три слова совпали."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三个单词全部正确。"
+          }
+        }
+      }
+    },
+    "The wallet wasn't saved" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кошелёк не сохранён"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钱包未保存"
+          }
+        }
+      }
+    },
+    "Couldn't save the wallet on this device. Your words are still valid: nothing was lost." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить кошелёк на этом устройстве. Ваши слова по-прежнему действительны: ничего не потеряно."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法在此设备上保存钱包。你的单词仍然有效，没有任何损失。"
+          }
+        }
+      }
+    },
+    "Couldn't save the wallet on this device. Try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить кошелёк на этом устройстве. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法在此设备上保存钱包，请重试。"
+          }
+        }
+      }
+    },
+    "Enter the recovery phrase of the wallet you want to bring back, in order. It's usually 12 words." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите по порядку фразу восстановления кошелька, который хотите вернуть. Обычно это 12 слов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请按顺序输入要恢复的钱包的助记词，通常是 12 个单词。"
+          }
+        }
+      }
+    },
+    "Only type your phrase here if you're restoring your own wallet. %@ will never ask for it anywhere else." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вводите фразу здесь, только если восстанавливаете свой кошелёк. %@ никогда не попросит её где-либо ещё."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在恢复自己的钱包时才在这里输入助记词。%@ 绝不会在其他任何地方向你索要。"
+          }
+        }
+      }
+    },
+    "Restoring…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстанавливаем…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在恢复…"
+          }
+        }
+      }
+    },
+    "word1 word2 word3…" : {
+      "comment" : "Placeholder of the recovery phrase field. The words are typed in English, so the placeholder shows the shape, not real words.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "слово1 слово2 слово3…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单词1 单词2 单词3…"
+          }
+        }
+      }
+    },
+    "Words: %lld of %lld" : {
+      "comment" : "How many recovery words are entered, out of the phrase length being typed (12, 15, 18, 21 or 24).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Words: %1$lld of %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слова: %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单词：%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "comment" : "Accessibility label of the button that empties the recovery phrase field.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清空"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粘贴"
+          }
+        }
+      }
+    },
+    "Suggested words" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подсказки слов"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建议的单词"
+          }
+        }
+      }
+    },
+    "These words don't make a valid phrase. Check their order, and look for a word swapped with a similar one." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из этих слов не складывается верная фраза. Проверьте порядок слов и не заменено ли какое-то из них похожим."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些单词无法组成有效的助记词。请检查顺序，并留意是否有单词被换成了相近的词。"
+          }
+        }
+      }
+    },
+    "Not in the recovery word list: %@" : {
+      "comment" : "Followed by the mistyped words and their positions, e.g. aple (3), bananna (7).",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет в списке слов восстановления: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不在助记词词表中：%@"
+          }
+        }
+      }
+    },
+    "That's %lld words. A recovery phrase has 24 at most." : {
+      "comment" : "The number is always greater than 24.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введено слов: %lld. Во фразе восстановления их не больше 24."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已输入 %lld 个单词。助记词最多 24 个。"
+          }
+        }
+      }
+    },
+    "Separate the words with spaces. Phrases of 12, 15, 18, 21 and 24 words work." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разделяйте слова пробелами. Подходят фразы из 12, 15, 18, 21 и 24 слов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单词之间用空格分隔。支持 12、15、18、21 和 24 个单词的助记词。"
+          }
+        }
+      }
+    },
+    "All words check out. Ready to restore." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все слова верны. Можно восстанавливать."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有单词均正确，可以恢复了。"
+          }
+        }
+      }
+    },
+    "New PIN" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый PIN-код"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新 PIN 码"
+          }
+        }
+      }
+    },
+    "Confirm new PIN" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторите новый PIN-код"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认新 PIN 码"
+          }
+        }
+      }
+    },
+    "Choose a new 6-digit PIN." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Придумайте новый PIN-код из 6 цифр."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请设置新的 6 位 PIN 码。"
+          }
+        }
+      }
+    },
+    "PIN changed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PIN-код изменён"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PIN 码已更改"
+          }
+        }
+      }
+    },
+    "Use your new PIN from now on." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Теперь используйте новый PIN-код."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从现在起请使用新的 PIN 码。"
+          }
+        }
+      }
+    },
+    "Saving your new PIN…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняем новый PIN-код…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在保存新 PIN 码…"
+          }
+        }
+      }
+    },
+    "Encrypting your wallet…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шифруем кошелёк…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加密钱包…"
+          }
+        }
+      }
+    },
+    "%@ wasn't turned on. You can try again, or enable it later in Settings, under Security." : {
+      "comment" : "The placeholder is Face ID, Touch ID or Optic ID.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ не включён. Можно попробовать ещё раз или включить позже в Настройках, в разделе «Безопасность»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@未启用。你可以重试，或稍后在“设置”的“安全”中启用。"
+          }
+        }
+      }
+    },
+    "Your wallet is ready" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кошелёк готов"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钱包已就绪"
+          }
+        }
+      }
+    },
+    "It lives only on this device, locked with your PIN. Your recovery phrase is its only backup." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Он хранится только на этом устройстве и защищён вашим PIN-кодом. Фраза восстановления — его единственная резервная копия."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它只保存在这台设备上，并由你的 PIN 码锁定。助记词是它唯一的备份。"
+          }
+        }
+      }
+    },
+    "Go to wallet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти в кошелёк"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进入钱包"
+          }
+        }
+      }
+    },
+    "A wallet is already on this device" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом устройстве уже есть кошелёк"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设备上已有一个钱包"
+          }
+        }
+      }
+    },
+    "It was saved by an earlier install of %@ and is still locked with its PIN." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Он остался от предыдущей установки %@ и по-прежнему защищён своим PIN-кодом."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它由之前安装的 %@ 保存，仍由原来的 PIN 码锁定。"
+          }
+        }
+      }
+    },
+    "Keep this wallet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить кошелёк"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留此钱包"
+          }
+        }
+      }
+    },
+    "Remove it" : {
+      "comment" : "Button that starts removing a wallet left by an earlier install; a confirmation follows.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить его"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除它"
+          }
+        }
+      }
+    },
+    "Add your first USDT" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пополните кошелёк"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存入你的第一笔 USDT"
+          }
+        }
+      }
+    },
+    "Send USDT on the TRON network (TRC-20) to your address. It shows up here within a minute." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте USDT в сети TRON (TRC-20) на свой адрес. Перевод появится здесь в течение минуты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 TRON 网络（TRC-20）向你的地址转入 USDT，一分钟内就会显示在这里。"
+          }
+        }
+      }
+    },
+    "Show my address" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать мой адрес"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示我的地址"
+          }
+        }
+      }
+    },
     "Zero" : {
       "comment" : "Label for the y-axis rule at zero.",
       "isCommentAutoGenerated" : true,
@@ -8921,230 +9952,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "零"
-          }
-        }
-      }
-    },
-    "The network returned a transfer that doesn't match the one you confirmed. Nothing was signed or sent." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сеть вернула перевод, который не совпадает с тем, что вы подтвердили. Ничего не подписано и не отправлено."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "网络返回的转账与你确认的不一致。未签名，也未发送。"
-          }
-        }
-      }
-    },
-    "Don't copy this address" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не копируйте этот адрес"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不要复制这个地址"
-          }
-        }
-      }
-    },
-    "Scammers send tiny transfers from addresses that look like ones you use, hoping you'll copy the wrong one. Take addresses from the person you're paying, not from here." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Мошенники отправляют крошечные переводы с адресов, похожих на те, которыми вы пользуетесь, в расчёте на то, что вы скопируете не тот адрес. Берите адрес у того, кому платите, а не отсюда."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "骗子会从与你常用地址相似的地址发来极小额转账，希望你复制到错误的地址。请向收款人索取地址，不要从这里复制。"
-          }
-        }
-      }
-    },
-    "New address" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новый адрес"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新地址"
-          }
-        }
-      }
-    },
-    "There's no earlier transfer to this address in your history. Check every character." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В вашей истории нет переводов на этот адрес. Проверьте каждый символ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的记录中没有向该地址的转账。请逐个字符核对。"
-          }
-        }
-      }
-    },
-    "This address looks like another one" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этот адрес похож на другой"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这个地址与另一个地址相似"
-          }
-        }
-      }
-    },
-    "It isn't %@, an address from your history, but it starts or ends the same way. Scammers make such lookalikes. Compare the full address with the one you were given." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Это не %@ из вашей истории, но адрес начинается или заканчивается так же. Мошенники создают такие похожие адреса. Сверьте адрес целиком с тем, который вам дали."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "它不是你记录中的 %@，但开头或结尾相同。骗子会生成这类相似地址。请将完整地址与对方提供的地址逐一比对。"
-          }
-        }
-      }
-    },
-    "Couldn't save the PIN. Try again." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось сохранить PIN-код. Попробуйте ещё раз."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法保存 PIN 码，请重试。"
-          }
-        }
-      }
-    },
-    "Too many attempts. Try again in %@." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Слишком много попыток. Повторите через %@."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尝试次数过多，请在 %@ 后再试。"
-          }
-        }
-      }
-    },
-    "Enter your current PIN" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Введите текущий PIN-код"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "输入当前 PIN 码"
-          }
-        }
-      }
-    },
-    "Enable %@" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включить %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用%@"
-          }
-        }
-      }
-    },
-    "Hidden while the screen is being recorded or shared." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скрыто, пока экран записывается или транслируется."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "屏幕正在录制或共享时已隐藏。"
-          }
-        }
-      }
-    },
-    "Delete that screenshot" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалите этот снимок экрана"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请删除这张截图"
-          }
-        }
-      }
-    },
-    "A picture of your recovery phrase is now in Photos, where other apps and backups can reach it. Delete it there and from Recently Deleted, and keep the words on paper." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Снимок вашей фразы восстановления теперь в «Фото», где до него могут добраться другие приложения и резервные копии. Удалите его там и из альбома «Недавно удалённые», а слова храните на бумаге."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的助记词截图现已保存在“照片”中，其他 App 和备份都可能读取到它。请在“照片”和“最近删除”中将其删除，并把助记词抄写在纸上保存。"
           }
         }
       }

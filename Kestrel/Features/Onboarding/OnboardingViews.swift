@@ -2,19 +2,30 @@ import SwiftUI
 
 struct OnboardingView: View {
     enum Route: Hashable { case create, restore }
-    @State private var path: [Route] = []
+    @Environment(AppModel.self) private var app
+    @State private var path: [Route] = {
+        if OnboardingPreview.startsWith("create") || OnboardingPreview.startsWith("confirm") { return [.create] }
+        if OnboardingPreview.startsWith("restor") { return [.restore] }
+        return []
+    }()
 
     var body: some View {
         NavigationStack(path: $path) {
             WelcomeView(create: { path.append(.create) }, restore: { path.append(.restore) })
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { route in
-                    switch route {
-                    case .create: CreateWalletView()
-                    case .restore: RestoreWalletView()
+                    Group {
+                        switch route {
+                        case .create: CreateWalletView()
+                        case .restore: RestoreWalletView()
+                        }
                     }
+                    .background(Theme.Palette.background.ignoresSafeArea())
                 }
         }
+        // Only the welcome screen is the always-dark brand screen; the steps
+        // after it follow the appearance the rest of the app uses.
+        .onChange(of: path, initial: true) { app.onWelcomeScreen = path.isEmpty }
     }
 }
 
@@ -188,125 +199,73 @@ private extension View {
     }
 }
 
+/// A new wallet's twelve words. Nothing is saved yet: the phrase stays in this
+/// screen's memory until the next step confirms it was written down.
 struct CreateWalletView: View {
-    @Environment(AppModel.self) private var app
-    @State private var phrase = ""
-    @State private var acknowledged = false
-    @State private var error: String?
+    @State private var phrase = OnboardingPreview.state == nil || OnboardingPreview.shows("create-loading", "create-failed") ? "" : OnboardingPreview.phrase
+    @State private var failed = OnboardingPreview.shows("create-failed")
+    @State private var confirming = OnboardingPreview.startsWith("confirm")
+
+    /// Twelve blanks the size of real words, while the phrase is being made.
+    private static let blanks = Array(repeating: "xxxxxx", count: 12).joined(separator: " ")
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
+                ScreenTitle("Recovery phrase")
                 Text("Write down these 12 words in order. They're the only way to restore your wallet if you lose this phone.")
                     .foregroundStyle(.secondary)
 
-                if !phrase.isEmpty {
+                if failed {
+                    NoticeBanner(Text("Couldn't create a wallet on this device."), symbol: "xmark.octagon.fill", tint: Theme.Palette.danger)
+                    Button("Try again") { generate() }
+                        .buttonStyle(SecondaryButtonStyle())
+                } else if phrase.isEmpty {
+                    RecoveryWordsGrid(phrase: Self.blanks)
+                        .redacted(reason: .placeholder)
+                        .accessibilityHidden(true)
+                        .overlay { ProgressView().controlSize(.large) }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Creating your wallet…")
+                } else {
                     RecoveryWordsGrid(phrase: phrase)
-                    Button {
-                        Clipboard.copy(phrase, expiresIn: 60)
-                    } label: {
-                        Label("Copy (clears in 1 minute)", systemImage: "doc.on.doc")
-                    }
-                    .frame(maxWidth: .infinity)
                 }
 
-                Label {
-                    Text("Never share these words. \(Brand.name) support will never ask for them, and we can't recover them for you.")
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.Palette.warning)
-                }
-                .font(.subheadline)
-                .padding()
-                .background(Theme.Palette.warning.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.m))
-
-                Toggle("I've written down my recovery phrase", isOn: $acknowledged)
-                    .tint(Theme.Palette.accent)
-
-                Button("Continue") { save() }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .disabled(!acknowledged || phrase.isEmpty)
+                NoticeBanner(Text("Never share these words. \(Brand.name) support will never ask for them, and we can't recover them for you."))
             }
-            .padding(24)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 24)
             .readableWidth()
         }
-        .navigationTitle("Recovery phrase")
-        .navigationBarTitleDisplayMode(.large)
-        .task {
-            guard phrase.isEmpty else { return }
-            do { phrase = try Mnemonic.generate() } catch { self.error = "Couldn't create a wallet on this device." }
-        }
-        .alert("Something went wrong", isPresented: .constant(error != nil)) {
-            Button("OK") { error = nil }
-        } message: { Text(error ?? "") }
-    }
-
-    private func save() {
-        do {
-            try WalletVault.save(phrase)
-            Haptics.success()
-            app.walletCreated()
-        } catch {
-            self.error = "Couldn't save the wallet to the Keychain."
-        }
-    }
-}
-
-struct RestoreWalletView: View {
-    @Environment(AppModel.self) private var app
-    @State private var input = ""
-    @State private var error: String?
-    @FocusState private var focused: Bool
-
-    private var wordCount: Int { Mnemonic.normalize(input).split(separator: " ").count }
-
-    var body: some View {
-        Form {
-            Section {
-                TextEditor(text: $input)
-                    .frame(minHeight: 150)
-                    .font(.body.monospaced())
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    // Plain Latin keys: no emoji or handwriting input for a phrase.
-                    .keyboardType(.asciiCapable)
-                    .focused($focused)
-            } header: {
-                Text("Recovery phrase")
-            } footer: {
-                Text("Enter your 12 or 24 words separated by spaces. \(wordCount) entered.")
-            }
-
-            Section {
-                Button("Paste from clipboard") { input = Clipboard.string ?? input }
-            }
-
-            Section {
-                Button("Restore wallet") { restore() }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 8) {
+                Button("I've written them down") { confirming = true }
                     .buttonStyle(PrimaryButtonStyle())
-                    .disabled(![12, 15, 18, 21, 24].contains(wordCount))
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+                    .disabled(phrase.isEmpty)
+                    .accessibilityIdentifier("onboarding.written")
+                Text("Next, you'll confirm three of the words.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 8)
+            .readableWidth()
+            .background(Theme.Palette.background)
         }
-        .navigationTitle("Restore wallet")
-        .onAppear { focused = true }
-        .alert("Can't restore", isPresented: .constant(error != nil)) {
-            Button("OK") { error = nil }
-        } message: { Text(error ?? "") }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $confirming) {
+            ConfirmPhraseView(phrase: phrase)
+                .background(Theme.Palette.background.ignoresSafeArea())
+        }
+        .task { if phrase.isEmpty, !failed, !OnboardingPreview.shows("create-loading") { generate() } }
     }
 
-    private func restore() {
-        guard Mnemonic.isValid(input) else {
-            Haptics.error()
-            error = "Those words aren't a valid recovery phrase. Check the spelling and order."
-            return
-        }
+    private func generate() {
         do {
-            try WalletVault.save(input)
-            Haptics.success()
-            app.walletCreated()
+            phrase = try Mnemonic.generate()
+            failed = false
         } catch {
-            self.error = "Couldn't save the wallet to the Keychain."
+            failed = true
         }
     }
 }

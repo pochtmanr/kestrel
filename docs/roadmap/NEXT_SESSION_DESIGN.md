@@ -44,8 +44,7 @@ How to work:
 - Both `xcodebuild … build` and `xcodebuild … test` must pass. Commit in logical steps (fonts, palette,
   icon, onboarding, home) and update `docs/roadmap/KESTREL_PLAN.md`.
 
-Out of scope this session: new features (address book, fiat prices, …), the backend
-(`Kestrel/Services/Backend.swift` exists but is unused), support chat config, and the App Store listing.
+Out of scope this session: new features (address book, fiat prices, …), the backend, support chat config, and the App Store listing.
 
 ---
 

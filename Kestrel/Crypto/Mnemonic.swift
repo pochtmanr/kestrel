@@ -34,12 +34,42 @@ enum Mnemonic {
         phrase.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
     }
 
-    static func isValid(_ phrase: String) -> Bool {
+    /// Phrase lengths BIP-39 allows.
+    static let wordCounts = [12, 15, 18, 21, 24]
+
+    /// A word that isn't in the list, with its place in the phrase (from 1).
+    struct UnknownWord: Equatable, Sendable {
+        let position: Int
+        let word: String
+    }
+
+    /// What is wrong with a phrase, most fixable first: a misspelt word, then
+    /// the number of words, then a checksum that only the order or a swapped word explains.
+    enum Check: Equatable, Sendable {
+        case valid
+        case unknownWords([UnknownWord])
+        case wrongCount(Int)
+        case badChecksum
+    }
+
+    static func isWord(_ word: String) -> Bool { wordIndex[word] != nil }
+
+    /// List words starting with `prefix` (the list is alphabetical, so are these).
+    static func completions(of prefix: String, limit: Int = 4) -> [String] {
+        guard !prefix.isEmpty else { return [] }
+        return Array(wordlist.lazy.filter { $0.hasPrefix(prefix) }.prefix(limit))
+    }
+
+    static func check(_ phrase: String) -> Check {
         let words = normalize(phrase).split(separator: " ").map(String.init)
-        guard [12, 15, 18, 21, 24].contains(words.count) else { return false }
+        let unknown = words.enumerated().compactMap { index, word in
+            isWord(word) ? nil : UnknownWord(position: index + 1, word: word)
+        }
+        guard unknown.isEmpty else { return .unknownWords(unknown) }
+        guard wordCounts.contains(words.count) else { return .wrongCount(words.count) }
         var bits = [Bool]()
         for word in words {
-            guard let index = wordIndex[word] else { return false }
+            guard let index = wordIndex[word] else { return .unknownWords([]) }
             for shift in (0 ..< 11).reversed() { bits.append((index >> shift) & 1 == 1) }
         }
         let checksumLength = bits.count / 33
@@ -50,8 +80,10 @@ enum Mnemonic {
             for bit in entropyBits[start ..< start + 8] { byte = (byte << 1) | (bit ? 1 : 0) }
             entropy.append(byte)
         }
-        return words == Self.words(for: entropy)
+        return words == Self.words(for: entropy) ? .valid : .badChecksum
     }
+
+    static func isValid(_ phrase: String) -> Bool { check(phrase) == .valid }
 
     /// PBKDF2-HMAC-SHA512, 2048 rounds, salt "mnemonic" (no passphrase).
     /// Throws rather than hand back a zeroed seed, which would be a wallet anyone can derive.

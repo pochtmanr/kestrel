@@ -78,7 +78,33 @@ final class AppModel {
 
     init() {
         reload()
+        // A wallet found on the very first launch was left in the Keychain by an
+        // earlier install: iOS keeps Keychain items when an app is deleted.
+        if !Keychain.isPreview, !UserDefaults.standard.bool(forKey: Self.launchedKey) {
+            if address != nil, NSClassFromString("XCTestCase") == nil {
+                earlierWalletFound = true
+            } else {
+                UserDefaults.standard.set(true, forKey: Self.launchedKey)
+            }
+        }
     }
+
+    private static let launchedKey = "app.launchedBefore"
+
+    /// True until the owner says whether a wallet from an earlier install stays.
+    private(set) var earlierWalletFound = false
+
+    func resolveEarlierWallet(keep: Bool) {
+        UserDefaults.standard.set(true, forKey: Self.launchedKey)
+        earlierWalletFound = false
+        if !keep { eraseWallet() }
+    }
+
+    /// Whether onboarding is on its first, always-dark screen (the steps after it follow the app's appearance).
+    var onWelcomeScreen = true
+
+    /// A screen the home should open as soon as it appears (Receive, straight after setup).
+    var pendingHomeRoute: HomeRoute?
 
     var hasGasForTransfer: Bool { trxSun >= TRX.minimumForTransferSun }
 
@@ -87,8 +113,32 @@ final class AppModel {
     private(set) var isDemo = false
 
     #if DEBUG
-    /// Shows onboarding without touching the Keychain (screenshots, UI checks).
-    func showOnboardingPreview() { stage = .setup }
+    /// `-welcome`: first-run setup against a throwaway Keychain (see `Keychain.isPreview`),
+    /// with no network and nothing shared with the widget. `-onboarding <state>` opens one of its states.
+    func showOnboardingPreview() {
+        isDemo = true
+        earlierWalletFound = false
+        stage = .setup
+        if OnboardingPreview.startsWith("pin") || OnboardingPreview.startsWith("faceid") || OnboardingPreview.startsWith("change-pin")
+            || OnboardingPreview.shows("ready") {
+            address = Self.previewAddress
+            stage = .createPIN
+        } else if OnboardingPreview.startsWith("reinstall") {
+            address = Self.previewAddress
+            stage = .locked
+            earlierWalletFound = true
+        } else if OnboardingPreview.shows("home-empty") {
+            address = Self.previewAddress
+            markets = MarketDemo.quotes
+            prices = markets.mapValues(\.tokenPrice)
+            marketsUpdatedAt = .now
+            lastRefresh = .now
+            stage = .unlocked
+        }
+    }
+
+    /// A stand-in address for preview states that show one.
+    private static let previewAddress = "TV2QjYfd8Js2JhDfqKzZMLBscYtBkxU9ek"
 
     func loadDemo() {
         isDemo = true
@@ -134,7 +184,8 @@ final class AppModel {
         reload()
     }
 
-    func pinCreated() {
+    func pinCreated(opening route: HomeRoute? = nil) {
+        pendingHomeRoute = route
         stage = .unlocked
     }
 

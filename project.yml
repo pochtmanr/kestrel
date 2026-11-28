@@ -50,6 +50,8 @@ targets:
       path: Kestrel/Info.plist
       properties:
         CFBundleDisplayName: Kastrel
+        # The product (and so the binary) stays "Kestrel"; the name people can see is Kastrel.
+        CFBundleName: Kastrel
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppGroup: group.com.simnetiq.kestrel

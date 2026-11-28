@@ -11,6 +11,7 @@
 		0A91BCB574E7436567890263 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F77A42F6D166FE6C628942B7 /* Localizable.xcstrings */; };
 		0D06C2383C56C053377DC708 /* SharedWallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F00C185E7B4218571870D1 /* SharedWallet.swift */; };
 		0D3592FC1B38BC2238E9DF94 /* ActivityAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F9467DE1612D92619CA400 /* ActivityAnalytics.swift */; };
+		117F0F611B47ADE623E88DC8 /* FirstRunViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23C9BF7712415E5453FDD48 /* FirstRunViews.swift */; };
 		1190C154F16D6E8DB4D1885D /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB600FF471FD9144C472886 /* SplashView.swift */; };
 		1628DFF18C45874717686DDF /* TronAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800D6437CFE437B1AFE9CB76 /* TronAddress.swift */; };
 		1636894D015544EB034CA686 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC3E19AB724C54687F7A389 /* Brand.swift */; };
@@ -48,6 +49,8 @@
 		52B128A58945E7446A5F8D99 /* libsecp256k1 in Frameworks */ = {isa = PBXBuildFile; productRef = A220A1F916B142287AAA707D /* libsecp256k1 */; };
 		5F0A207D5DF599F917BB43DC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE5A3A81EE1AB50A49EECE9 /* Theme.swift */; };
 		5FFACEF7F29BD455A4A874A7 /* CurrenciesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8FE6D419489B0C16D434E7 /* CurrenciesView.swift */; };
+		65A7C5D1E7C1EA981DC46825 /* OnboardingFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04975310BA3ABCB382796F17 /* OnboardingFlowTests.swift */; };
+		672C6BD32E541C130E88DD31 /* OnboardingPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016B51A7BA396C1535A0BD5B /* OnboardingPreview.swift */; };
 		6A5AE3B846DAD5F6F80519B6 /* PrivacyCurtain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416BB13699428F80AFDE2574 /* PrivacyCurtain.swift */; };
 		6EB310D69B5C2441BF4CA881 /* TronNetworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED8A0264D1CBF4AA9E4E93F /* TronNetworkTests.swift */; };
 		704C391044A8D4B375C705AA /* TronAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800D6437CFE437B1AFE9CB76 /* TronAddress.swift */; };
@@ -70,7 +73,6 @@
 		964FF5197A33F95BD4C6E064 /* KestrelWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 829BF59C9B9C388C4FAE20DA /* KestrelWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9CDBFCBA73D5B1843FDE09C1 /* TransferVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC9591A79B3A3AF65985D97 /* TransferVerifier.swift */; };
 		9D9D7F183BF0ED3AFACE4D3B /* ActivityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A7CC8397A7131EDBC484C0 /* ActivityStore.swift */; };
-		9F97A218EA40BEDF5430B69B /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAAC179E692CE828B7281A83 /* Backend.swift */; };
 		A06236631718A7A671DBF9DD /* Driver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F23E05E75B1E072F5C4707 /* Driver.swift */; };
 		A5B8309FCE5E3E866E6339B8 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 31923674EA726C0D15B268E9 /* InfoPlist.xcstrings */; };
 		A6BA3A8CFF020F12778DF8F6 /* BalanceWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8873C06992CC6E2CBF2F3E9A /* BalanceWidget.swift */; };
@@ -79,8 +81,10 @@
 		B3910C1524BCBA654FCD837E /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D6144DBF875E41E685CD73 /* AppLanguage.swift */; };
 		B44C01FD877964B5FA354C0F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14927E8BA94E90D98B64A1A /* Components.swift */; };
 		B5A10E10B55F629F15D8C425 /* SharedWallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F00C185E7B4218571870D1 /* SharedWallet.swift */; };
+		B740EEF2B7501AECE1E4A208 /* ConfirmPhraseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5923F26153946801979279C4 /* ConfirmPhraseView.swift */; };
 		B9BFC859D40308986DF71E97 /* SecurityFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F069B8F3EAA58D8325DF69 /* SecurityFlowTests.swift */; };
 		BDAE09BF06FD259FA66D2E44 /* Encoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A874D272EEAC21447604D936 /* Encoding.swift */; };
+		BED6E78B93591954353AA525 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE205BF99CFD8A6E3A8CCE96 /* OnboardingTests.swift */; };
 		BFD1D6E864C3AD4C06F71C1E /* AddressSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450F689C0374FD9572367E73 /* AddressSafety.swift */; };
 		C54FA6AB8C50E5C98C4120D7 /* ExpandedChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530BCB12E5A4D4F6469C3A52 /* ExpandedChartView.swift */; };
 		C8CA7AD7762DAEBE93B3152E /* SendRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56AFE79F894A6AA61B9402B /* SendRules.swift */; };
@@ -98,6 +102,7 @@
 		EDEF76058003D652EBD21139 /* Encoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A874D272EEAC21447604D936 /* Encoding.swift */; };
 		F29636B6E4D7CC813679147F /* PriceAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9002700FF37CD9456E731984 /* PriceAlert.swift */; };
 		F709CC88E2B94975B5383786 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FDC1E5F9CC4C2F9D295C6E /* SecurityTests.swift */; };
+		F8B9FE1FBFA1441DC996349B /* RestoreWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C0A5DD9E0734520D404811 /* RestoreWalletView.swift */; };
 		FE570C8E1B9D78433AFF781E /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D6144DBF875E41E685CD73 /* AppLanguage.swift */; };
 		FF9BBA3691FD65DF3D32264C /* FeeEstimateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7B1219135CB9BF89822B50 /* FeeEstimateTests.swift */; };
 /* End PBXBuildFile section */
@@ -141,7 +146,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		016B51A7BA396C1535A0BD5B /* OnboardingPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPreview.swift; sourceTree = "<group>"; };
 		01D60721BECAE7C59AA58A5F /* ChartCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartCache.swift; sourceTree = "<group>"; };
+		04975310BA3ABCB382796F17 /* OnboardingFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowTests.swift; sourceTree = "<group>"; };
 		0D8FE6D419489B0C16D434E7 /* CurrenciesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrenciesView.swift; sourceTree = "<group>"; };
 		11A07617ED8A2ABD44104E61 /* TronClient+Send.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TronClient+Send.swift"; sourceTree = "<group>"; };
 		11B3FAD725736C13CF82D286 /* Kestrel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Kestrel.entitlements; sourceTree = "<group>"; };
@@ -175,6 +182,7 @@
 		530BCB12E5A4D4F6469C3A52 /* ExpandedChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedChartView.swift; sourceTree = "<group>"; };
 		56F069B8F3EAA58D8325DF69 /* SecurityFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityFlowTests.swift; sourceTree = "<group>"; };
 		5852A34D65FDCEC55E7F1619 /* PinViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinViews.swift; sourceTree = "<group>"; };
+		5923F26153946801979279C4 /* ConfirmPhraseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPhraseView.swift; sourceTree = "<group>"; };
 		5ED8A0264D1CBF4AA9E4E93F /* TronNetworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TronNetworkTests.swift; sourceTree = "<group>"; };
 		6007C2C996095D5A5F0EAB68 /* ActivityAnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityAnalyticsTests.swift; sourceTree = "<group>"; };
 		60DDE64432027927D8C6C85E /* PriceAlertStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceAlertStore.swift; sourceTree = "<group>"; };
@@ -196,6 +204,7 @@
 		8D7DF4AAA3D4E6854CD9865D /* CryptoVectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoVectorTests.swift; sourceTree = "<group>"; };
 		8DC9591A79B3A3AF65985D97 /* TransferVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferVerifier.swift; sourceTree = "<group>"; };
 		9002700FF37CD9456E731984 /* PriceAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceAlert.swift; sourceTree = "<group>"; };
+		91C0A5DD9E0734520D404811 /* RestoreWalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestoreWalletView.swift; sourceTree = "<group>"; };
 		97C1C02EB74967623C731C0F /* MainSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainSplitView.swift; sourceTree = "<group>"; };
 		9BE5A3A81EE1AB50A49EECE9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		A4F9467DE1612D92619CA400 /* ActivityAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityAnalytics.swift; sourceTree = "<group>"; };
@@ -205,12 +214,12 @@
 		AA86DA234269F299B6D28F2D /* Kestrel.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Kestrel.xcassets; sourceTree = "<group>"; };
 		AAAC8D701EBF06B92A9555CD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		ACE730C857DDA36CE301FAF3 /* ActivityFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityFilterSheet.swift; sourceTree = "<group>"; };
+		AE205BF99CFD8A6E3A8CCE96 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTests.swift; sourceTree = "<group>"; };
 		AE6FA289DCB679D83EEAEF50 /* Market.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Market.swift; sourceTree = "<group>"; };
 		B6EE5E54D602CFF5C35B6D29 /* TransferVerifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferVerifierTests.swift; sourceTree = "<group>"; };
 		B8F74AA96D2D538632FDFC67 /* QRScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScanner.swift; sourceTree = "<group>"; };
 		B95AA7DE41AD31EF9F12E7BC /* Keccak256.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keccak256.swift; sourceTree = "<group>"; };
 		BA6CB0658110CB3F1869FDBD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		BAAC179E692CE828B7281A83 /* Backend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backend.swift; sourceTree = "<group>"; };
 		BE2BA14DC96952BE7ABC940A /* SendStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendStatusView.swift; sourceTree = "<group>"; };
 		C4A7CC8397A7131EDBC484C0 /* ActivityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityStore.swift; sourceTree = "<group>"; };
 		C67A9157C900B24284D760C1 /* KestrelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KestrelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -225,6 +234,7 @@
 		DB9049F8B85B489752F0D68C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DD0196A44662E7FF280F0C71 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DD42F0C7AC57638D2634AA3A /* Mnemonic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mnemonic.swift; sourceTree = "<group>"; };
+		E23C9BF7712415E5453FDD48 /* FirstRunViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstRunViews.swift; sourceTree = "<group>"; };
 		E8750F4DE927D97DFFAC7EF8 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		EE3A0C5ECD611CE2C75DEE4E /* ReceiveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiveTests.swift; sourceTree = "<group>"; };
 		EFA5C8FC3AC1AA63C88B67D9 /* bip39-english.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "bip39-english.txt"; sourceTree = "<group>"; };
@@ -277,6 +287,7 @@
 				AAAC8D701EBF06B92A9555CD /* AppModel.swift */,
 				7D7BC74997F289A4441F3C45 /* KestrelApp.swift */,
 				97C1C02EB74967623C731C0F /* MainSplitView.swift */,
+				016B51A7BA396C1535A0BD5B /* OnboardingPreview.swift */,
 				416BB13699428F80AFDE2574 /* PrivacyCurtain.swift */,
 			);
 			path = App;
@@ -290,6 +301,7 @@
 				8D7DF4AAA3D4E6854CD9865D /* CryptoVectorTests.swift */,
 				FC7B1219135CB9BF89822B50 /* FeeEstimateTests.swift */,
 				42E7EBFCB66C80927CD27110 /* MarketTests.swift */,
+				AE205BF99CFD8A6E3A8CCE96 /* OnboardingTests.swift */,
 				7884F0575F37BFF4590F6F79 /* PriceAlertTests.swift */,
 				EE3A0C5ECD611CE2C75DEE4E /* ReceiveTests.swift */,
 				D9FDC1E5F9CC4C2F9D295C6E /* SecurityTests.swift */,
@@ -379,7 +391,10 @@
 		860801FD56E49202773EAE0F /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
+				5923F26153946801979279C4 /* ConfirmPhraseView.swift */,
+				E23C9BF7712415E5453FDD48 /* FirstRunViews.swift */,
 				775DF6A7EB4893C52931147B /* OnboardingViews.swift */,
+				91C0A5DD9E0734520D404811 /* RestoreWalletView.swift */,
 				4AB600FF471FD9144C472886 /* SplashView.swift */,
 			);
 			path = Onboarding;
@@ -448,6 +463,7 @@
 			children = (
 				87F23E05E75B1E072F5C4707 /* Driver.swift */,
 				1DE2F2BAB34E072E0466DC12 /* MigrationTests.swift */,
+				04975310BA3ABCB382796F17 /* OnboardingFlowTests.swift */,
 				56F069B8F3EAA58D8325DF69 /* SecurityFlowTests.swift */,
 			);
 			path = KestrelUITests;
@@ -510,7 +526,6 @@
 			children = (
 				C4A7CC8397A7131EDBC484C0 /* ActivityStore.swift */,
 				3869F5ADB394E2865FF2012D /* AlertNotifier.swift */,
-				BAAC179E692CE828B7281A83 /* Backend.swift */,
 				01D60721BECAE7C59AA58A5F /* ChartCache.swift */,
 				60DDE64432027927D8C6C85E /* PriceAlertStore.swift */,
 				C87A8A35796A94C990103AA9 /* PriceClient.swift */,
@@ -700,6 +715,7 @@
 				27CC52CA350C2CA3E6D6C26A /* CryptoVectorTests.swift in Sources */,
 				FF9BBA3691FD65DF3D32264C /* FeeEstimateTests.swift in Sources */,
 				4DE4C91AC51487B9C9FE8E00 /* MarketTests.swift in Sources */,
+				BED6E78B93591954353AA525 /* OnboardingTests.swift in Sources */,
 				914856FC7F2B35712159072E /* PriceAlertTests.swift in Sources */,
 				2E356CDE81FC7E070C0CFAC1 /* ReceiveTests.swift in Sources */,
 				F709CC88E2B94975B5383786 /* SecurityTests.swift in Sources */,
@@ -725,16 +741,17 @@
 				440DAC4FEE1E4C7F879BF9F7 /* AppModel.swift in Sources */,
 				49674AD6F7F26E08C503C5EF /* AppPreferences.swift in Sources */,
 				1A005A67FDAE865FD221EE39 /* AppearanceView.swift in Sources */,
-				9F97A218EA40BEDF5430B69B /* Backend.swift in Sources */,
 				81BE6ACCADA5A81C06A34622 /* Brand.swift in Sources */,
 				32AB311731F9280FD5240B31 /* ChartCache.swift in Sources */,
 				2FBFFC0569A1E28A9BB36469 /* CoinDetailView.swift in Sources */,
 				B44C01FD877964B5FA354C0F /* Components.swift in Sources */,
+				B740EEF2B7501AECE1E4A208 /* ConfirmPhraseView.swift in Sources */,
 				5FFACEF7F29BD455A4A874A7 /* CurrenciesView.swift in Sources */,
 				912B27D7EEB3BCDF6D5AC8EB /* DepositView.swift in Sources */,
 				BDAE09BF06FD259FA66D2E44 /* Encoding.swift in Sources */,
 				C54FA6AB8C50E5C98C4120D7 /* ExpandedChartView.swift in Sources */,
 				4FD5C9D969CB01CB23C3F850 /* FeeEstimate.swift in Sources */,
+				117F0F611B47ADE623E88DC8 /* FirstRunViews.swift in Sources */,
 				74D8EBE7EBE4C568BA93894A /* Keccak256.swift in Sources */,
 				E46C52F13490E6FD53EFDBE8 /* KestrelApp.swift in Sources */,
 				E77A7B3117FDA8EAEC082040 /* LanguagePickerView.swift in Sources */,
@@ -742,6 +759,7 @@
 				77088730C52280F2017A1C60 /* Market.swift in Sources */,
 				CADF22761BE82C3F6CD36A59 /* Mnemonic.swift in Sources */,
 				4F15D8705A2988505C6E2DBD /* NetworkFeeInfoView.swift in Sources */,
+				672C6BD32E541C130E88DD31 /* OnboardingPreview.swift in Sources */,
 				493521AA8AE54874F365C8B6 /* OnboardingViews.swift in Sources */,
 				35B4ACDA20C3494E1A09A2CA /* PinViews.swift in Sources */,
 				F29636B6E4D7CC813679147F /* PriceAlert.swift in Sources */,
@@ -752,6 +770,7 @@
 				6A5AE3B846DAD5F6F80519B6 /* PrivacyCurtain.swift in Sources */,
 				924AC36020DA2BF100C7A18B /* QRScanner.swift in Sources */,
 				D242B29583AE92999FC5D9FA /* ReceiveLogic.swift in Sources */,
+				F8B9FE1FBFA1441DC996349B /* RestoreWalletView.swift in Sources */,
 				AE57D98CA78DE5FAD694D029 /* ReviewTransferSheet.swift in Sources */,
 				7C7A8D0ECCCD0D5401C9D3F5 /* Secp256k1.swift in Sources */,
 				D0913B548F1DAD42BAAE62B7 /* SecureStore.swift in Sources */,
@@ -795,6 +814,7 @@
 			files = (
 				A06236631718A7A671DBF9DD /* Driver.swift in Sources */,
 				7676C345909B25D41EE0196B /* MigrationTests.swift in Sources */,
+				65A7C5D1E7C1EA981DC46825 /* OnboardingFlowTests.swift in Sources */,
 				B9BFC859D40308986DF71E97 /* SecurityFlowTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -92,6 +92,13 @@ struct WalletView: View {
             #if DEBUG
             .onAppear(perform: openDebugRoute)
             #endif
+            .onAppear {
+                // "Receive USDT" on the wallet-ready screen lands here.
+                if let route = app.pendingHomeRoute {
+                    app.pendingHomeRoute = nil
+                    open(route)
+                }
+            }
             .task {
                 // Live balance while the home is open.
                 while !Task.isCancelled {
@@ -262,7 +269,38 @@ struct WalletView: View {
 
     /// A balance line (up to 30 days) up top, the latest three transfers below.
     /// The whole card is one tap target that opens the Activity tab.
+    @ViewBuilder
     private var activityCard: some View {
+        if isBrandNew { firstFundsCard } else { activitySummaryCard }
+    }
+
+    /// Loaded, and nothing has ever arrived: the wallet of someone who just finished setup.
+    private var isBrandNew: Bool {
+        (app.lastRefresh != nil || app.isDemo) && app.history.isEmpty && app.usdtUnits == 0 && app.trxSun == 0
+    }
+
+    /// In place of an empty Activity card: the one useful next step.
+    private var firstFundsCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Add your first USDT").font(.headline).foregroundStyle(Theme.Palette.textPrimary)
+                Text("Send USDT on the TRON network (TRC-20) to your address. It shows up here within a minute.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.Palette.textSecondary)
+            }
+            Button("Show my address") {
+                Haptics.tap()
+                open(.receive)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .accessibilityIdentifier("home.firstFunds")
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .surface(cornerRadius: Theme.Radius.tile)
+    }
+
+    private var activitySummaryCard: some View {
         Button {
             Haptics.tap()
             app.selectedTab = .activity
@@ -408,7 +446,7 @@ struct WalletView: View {
     // MARK: Actions
 
     #if DEBUG
-    /// `-route receive|activity|currencies|fees|settings|appearance|language|send|transfer|coin-usdt|coin-trx` opens a screen at launch
+    /// `-route receive|activity|currencies|fees|settings|appearance|language|send|transfer|coin-usdt|coin-trx|coin-btc` opens a screen at launch
     /// (screenshots, UI checks). `-route lock` is handled by `AppModel.loadDemo`.
     private func openDebugRoute() {
         guard !Self.debugRouteApplied else { return }

@@ -2,8 +2,7 @@
 
 A self-custody USDT wallet on TRON for iPhone and iPad, published by Simnetiq Ltd.
 The recovery phrase never leaves the device. There's no account. Balances and transfers go directly to the TRON network
-through TronGrid. A Supabase backend (`Kestrel/Services/Backend.swift`) is there for optional features
-that need a server.
+through TronGrid. There is no backend: the app talks only to TronGrid and to public market-price APIs.
 
 - SwiftUI, iOS 17+, Swift 6 (strict concurrency)
 - One app target (`Kestrel`), one WidgetKit balance widget (`KestrelWidget`), unit tests (`KestrelTests`)
@@ -21,10 +20,10 @@ Command line:
 
 ```bash
 xcodebuild -project Kestrel.xcodeproj -scheme Kestrel \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' -derivedDataPath build \
   CODE_SIGNING_ALLOWED=NO build
 xcodebuild -project Kestrel.xcodeproj -scheme Kestrel \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build test
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' -derivedDataPath build test
 ```
 
 DEBUG builds accept a `-demo` launch argument: sample balances and history, no network.

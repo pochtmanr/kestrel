@@ -183,7 +183,7 @@ private struct SecuritySettingsView: View {
             ConfirmWithPINSheet(title: purpose.title) { phrase in pinEntered(phrase, for: purpose) }
         }
         .fullScreenCover(item: $newPIN) { current in
-            PinSetupView(changing: current.words) { newPIN = nil }
+            PinSetupView(purpose: .change(current: current.words), onSaved: { _ in newPIN = nil }, onCancel: { newPIN = nil })
                 .background(Theme.Palette.background.ignoresSafeArea())
         }
     }

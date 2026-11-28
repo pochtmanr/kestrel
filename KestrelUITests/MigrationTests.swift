@@ -9,6 +9,9 @@ final class MigrationTests: DrivenTestCase {
         try XCTSkipIf(pin.count != 6, "Set TEST_RUNNER_WALLET_PIN to the saved wallet's PIN")
 
         launch()
+        // First launch of this build: the wallet counts as left by an earlier install.
+        let keep = app.buttons["earlier.keep"]
+        if keep.waitForExistence(timeout: 5) { keep.tap() }
         waitFor(app.staticTexts["Enter PIN"])
         shot("migration-1-lock")
         enterPIN(pin)

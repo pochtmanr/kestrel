@@ -4,6 +4,8 @@ import SwiftUI
 struct KestrelApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var app: AppModel = {
+        // `-welcome` starts from an empty throwaway Keychain every time.
+        Keychain.resetPreview()
         let model = AppModel()
         #if DEBUG
         // `-demo` launch argument: sample data, no network (screenshots, UI checks).
@@ -29,8 +31,8 @@ struct KestrelApp: App {
                 .environment(app)
                 .environment(alerts)
                 .modifier(AppPreferences())
-                // Onboarding is the night-sky brand screen: always dark.
-                .preferredColorScheme(app.stage == .setup ? .dark : appearance.colorScheme)
+                // The welcome screen is the night-sky brand screen: always dark.
+                .preferredColorScheme(app.stage == .setup && app.onWelcomeScreen && !app.earlierWalletFound ? .dark : appearance.colorScheme)
                 .tint(Theme.Palette.accent)
                 .onChange(of: app.marketsUpdatedAt) { checkAlerts() }
                 // Prices otherwise refresh only when a screen asks: with an alert
@@ -75,24 +77,29 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.storageKey, store: SharedWallet.defaults) private var language: AppLanguage = .system
     /// Cold launch only: covers the first moment, then fades into the app.
-    @State private var splash = true
+    @State private var splash = OnboardingPreview.state == nil
 
     var body: some View {
         ZStack {
             Theme.Palette.background.ignoresSafeArea()
             Group {
-                switch app.stage {
-                case .setup: OnboardingView()
-                case .createPIN: PinSetupView()
-                case .locked: LockView()
-                case .unlocked: MainTabView()
+                if app.earlierWalletFound {
+                    EarlierWalletView().transition(.opacity)
+                } else {
+                    switch app.stage {
+                    case .setup: OnboardingView().transition(.opacity)
+                    case .createPIN: firstRun.transition(.opacity)
+                    case .locked: LockView().transition(.opacity)
+                    case .unlocked: MainTabView().transition(.opacity)
+                    }
                 }
             }
             // Strings built in code don't watch the locale: a new language
             // rebuilds the screens (not this view, or the splash would replay).
             .id(language)
         }
-        .animation(.default, value: app.stage)
+        .animation(.smooth(duration: 0.35), value: app.stage)
+        .animation(.smooth(duration: 0.35), value: app.earlierWalletFound)
         .overlay {
             if splash {
                 SplashView()
@@ -109,6 +116,19 @@ struct RootView: View {
         // Balances, phrases and sheets are hidden in the app switcher by `PrivacyCurtain`.
         .onAppear {
             PrivacyCurtain.shared.coversWhenInactive = { [app] in app.stage != .locked }
+        }
+    }
+}
+
+private extension RootView {
+    /// PIN, Face ID offer and "wallet ready". `-onboarding change-pin…` borrows
+    /// the slot to show the Change PIN screen without a wallet behind it.
+    @ViewBuilder
+    var firstRun: some View {
+        if OnboardingPreview.startsWith("change-pin") {
+            PinSetupView(purpose: .change(current: OnboardingPreview.phrase), onSaved: { _ in })
+        } else {
+            FirstRunSecurityView()
         }
     }
 }

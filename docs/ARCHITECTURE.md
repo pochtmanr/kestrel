@@ -23,7 +23,7 @@ to App Group defaults, and refreshes from TronGrid itself.
 - `Shared/` (app + widget): `Theme` (design tokens), `Brand` (name and app group from Info.plist),
   `TronClient` (reads), `TronAddress`, `Encoding` (hex, Base58), `SharedWallet` (widget snapshot).
 - `Services/` (app only): `SecureStore` (Keychain, `WalletVault`, `PinStore`, `Biometrics`,
-  `SupportIdentity`), `TronClient+Send` (build, sign, broadcast), `Backend` (Supabase client),
+  `SupportIdentity`), `TronClient+Send` (build, sign, broadcast),
   `PriceClient` (CoinGecko markets: price, changes, sparkline, stats, and price history up to 1 year; the
   5-year chart comes from Kraken's public weekly candles; coin ids only, never the address), `ChartCache`
   (charts on disk, prices only), `TronClient+Fees` (read-only fee estimate for a USDT transfer: simulated
@@ -65,11 +65,8 @@ only what's newer than the cache; `ensureCoverage(since:)` pages backwards (up t
 Activity tab needs an older timeframe. A 429 backs off 30 s → 240 s. No server is involved: the address never
 leaves the device except to TronGrid.
 
-`Backend` talks to the Supabase project at `https://supabase.holylabs.net` with the public anon key:
-`invoke(_:body:)` for edge functions (`functions/v1/<name>`), and `select` / `insert` for PostgREST
-tables (`rest/v1/<table>`). Calls are anonymous unless a user access token is passed. Errors map to
-`Backend.Failure`. Nothing in the core wallet depends on it yet: add a feature on top, and keep the wallet
-working when the backend is unreachable.
+There is no backend of our own in 1.0. A feature that needs a server (push for incoming transfers, for
+example) must keep the wallet working when that server is unreachable.
 
 ## Support
 

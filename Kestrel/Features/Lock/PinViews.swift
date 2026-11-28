@@ -68,77 +68,104 @@ struct PinPad: View {
     }
 }
 
-/// Creates a PIN: the first one of a new wallet, or (with `changing`) a new one
-/// for a wallet whose current PIN has just been entered.
+/// Choosing a PIN and typing it a second time: a new wallet's first PIN, or a
+/// replacement for one the current PIN has just opened.
 struct PinSetupView: View {
-    /// The recovery phrase the current PIN opened. nil: a new wallet's first PIN.
-    var changing: String?
-    /// Change only: the new PIN is saved, or the user backed out.
-    var onDone: () -> Void = {}
+    enum Purpose {
+        case first
+        /// `current`: the phrase the current PIN released, to seal under the new one.
+        case change(current: String)
 
-    @Environment(AppModel.self) private var app
+        var isChange: Bool { if case .change = self { true } else { false } }
+    }
+
+    var purpose: Purpose = .first
+    /// The PIN is saved. Receives the phrase it now protects (for turning Face ID on).
+    var onSaved: (String) -> Void
+    var onCancel: () -> Void = {}
+
     @State private var first = ""
     @State private var entry = ""
     @State private var confirming = false
     @State private var mismatch = false
     @State private var failed = false
     @State private var saving = false
-    @State private var offerBiometrics = false
-    /// Held between saving the PIN and the answer to "Use Face ID?".
-    @State private var phrase: String?
+    /// Change PIN only: the new PIN is in place, shown for a moment before closing.
+    @State private var changed = false
+
+    init(purpose: Purpose = .first, onSaved: @escaping (String) -> Void, onCancel: @escaping () -> Void = {}) {
+        self.purpose = purpose
+        self.onSaved = onSaved
+        self.onCancel = onCancel
+        guard let state = OnboardingPreview.state else { return }
+        if ["pin-confirm", "pin-saving"].contains(state) { _confirming = State(initialValue: true) }
+        if state == "pin-confirm" { _entry = State(initialValue: "135") }
+        if state == "pin-saving" { _entry = State(initialValue: "135790"); _saving = State(initialValue: true) }
+        if state == "pin-mismatch" { _mismatch = State(initialValue: true) }
+        if state == "pin-failed" { _failed = State(initialValue: true) }
+        if state == "change-pin-done" { _changed = State(initialValue: true) }
+    }
+
+    private var title: LocalizedStringKey {
+        if changed { return "PIN changed" }
+        if purpose.isChange { return confirming ? "Confirm new PIN" : "New PIN" }
+        return confirming ? "Confirm your PIN" : "Create a PIN"
+    }
 
     private var subtitle: LocalizedStringKey {
+        if changed { return "Use your new PIN from now on." }
+        if saving { return purpose.isChange ? "Saving your new PIN…" : "Encrypting your wallet…" }
         if failed { return "Couldn't save the PIN. Try again." }
         if mismatch { return "PINs didn't match. Start again." }
         if confirming { return "Enter the same 6 digits again." }
-        return "You'll use it to open \(Brand.name)."
+        return purpose.isChange ? "Choose a new 6-digit PIN." : "You'll use it to open \(Brand.name)."
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            if changing != nil {
+            if purpose.isChange {
                 HStack {
                     Spacer()
-                    Button("Cancel") { onDone() }.disabled(saving)
+                    Button("Cancel") { onCancel() }
+                        .disabled(saving)
+                        .opacity(changed ? 0 : 1)
                 }
             }
             Spacer()
-            Image(systemName: "lock.shield.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(Theme.Palette.accent)
-            Text(confirming ? "Confirm your PIN" : "Create a PIN")
-                .font(.title.bold())
-                .padding(.top, 16)
+            Group {
+                if changed {
+                    StatusBadge(symbol: "checkmark", tint: Theme.Palette.positive)
+                } else {
+                    Image(systemName: "lock.shield.fill")
+                        .font(.system(size: 44))
+                        .foregroundStyle(Theme.Palette.accent)
+                        .frame(height: 96)
+                }
+            }
+            Text(title).font(.title.bold()).padding(.top, 16)
             Text(subtitle)
                 .foregroundStyle(mismatch || failed ? Theme.Palette.danger : .secondary)
                 .padding(.top, 6)
-            PinDots(filled: entry.count, isError: mismatch || failed).padding(.top, 36)
+                .accessibilityIdentifier("pin.subtitle")
+            // The sealing takes about a second: the dots give way to a spinner,
+            // so the pause reads as work and not as a frozen keypad.
+            ZStack {
+                PinDots(filled: entry.count, isError: mismatch || failed).opacity(saving || changed ? 0 : 1)
+                if saving { ProgressView().controlSize(.large) }
+            }
+            .frame(minHeight: 40)
+            .padding(.top, 30)
             Spacer()
             PinPad(onDigit: add, onDelete: { if !entry.isEmpty { entry.removeLast() } })
-                .disabled(saving)
+                .disabled(saving || changed)
+                .opacity(changed ? 0 : saving ? 0.35 : 1)
                 .padding(.bottom, 24)
         }
+        .multilineTextAlignment(.center)
         .padding()
         .fitOrScroll()
-        .alert("Use \(Biometrics.label)?", isPresented: $offerBiometrics) {
-            Button("Enable") {
-                Task {
-                    if let phrase, await Biometrics.authenticate(reason: tr("Enable \(Biometrics.label) for \(Brand.name)")) {
-                        try? WalletVault.enableBiometrics(phrase: phrase)
-                    }
-                    finishFirstPIN()
-                }
-            }
-            Button("Not now", role: .cancel) { finishFirstPIN() }
-        } message: {
-            Text("Unlock \(Brand.name) and confirm transfers with \(Biometrics.label) instead of typing your PIN.")
-        }
-        .onDisappear { phrase = nil }
-    }
-
-    private func finishFirstPIN() {
-        phrase = nil
-        app.pinCreated()
+        .animation(.snappy, value: saving)
+        .animation(.snappy, value: changed)
     }
 
     private func add(_ digit: String) {
@@ -151,6 +178,7 @@ struct PinSetupView: View {
         if !confirming {
             first = entry
             Task {
+                // Let the sixth dot land before the screen asks again.
                 try? await Task.sleep(for: .milliseconds(150))
                 entry = ""
                 confirming = true
@@ -168,16 +196,16 @@ struct PinSetupView: View {
         }
     }
 
-    /// Encrypting the phrase under the PIN takes a moment (key derivation), off the main thread.
     private func save(_ pin: String) {
         saving = true
-        let changing = changing
+        let purpose = purpose
         Task {
+            // Key derivation is slow by design: keep it off the main thread.
             let saved: String? = await Task.detached(priority: .userInitiated) {
-                if let changing {
-                    return (try? WalletVault.changePIN(phrase: changing, to: pin)) != nil ? changing : nil
+                switch purpose {
+                case .first: return try? WalletVault.createPIN(pin)
+                case .change(let current): return (try? WalletVault.changePIN(phrase: current, to: pin)) != nil ? current : nil
                 }
-                return try? WalletVault.createPIN(pin)
             }.value
             saving = false
             guard let saved else {
@@ -188,14 +216,11 @@ struct PinSetupView: View {
             }
             Haptics.success()
             PinThrottle.reset()
-            if changing != nil {
-                onDone()
-            } else if Biometrics.kind != .none {
-                phrase = saved
-                offerBiometrics = true
-            } else {
-                app.pinCreated()
-            }
+            guard purpose.isChange else { return onSaved(saved) }
+            changed = true
+            AccessibilityNotification.Announcement(tr("PIN changed")).post()
+            try? await Task.sleep(for: .milliseconds(1300))
+            onSaved(saved)
         }
     }
 
@@ -360,12 +385,13 @@ struct ConfirmWithPINSheet: View {
 private struct FitOrScroll: ViewModifier {
     func body(content: Content) -> some View {
         ViewThatFits(in: .vertical) {
-            content
+            content.frame(maxHeight: Theme.Layout.stepMaxHeight)
             ScrollView { content }.scrollBounceBehavior(.basedOnSize)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
-private extension View {
+extension View {
     func fitOrScroll() -> some View { modifier(FitOrScroll()) }
 }

@@ -45,10 +45,11 @@ enum Theme {
         /// A transfer still confirming.
         static let pending = warning
 
-        /// Token colours: Tether green and TRON red, muted toward the slate so
-        /// they read as the coins without shouting over the palette.
+        /// Token colours: Tether green, TRON red and Bitcoin orange, muted toward
+        /// the slate so they read as the coins without shouting over the palette.
         static let usdt = Color(UIColor(hex: 0x3F8F7A))
         static let trx = Color(UIColor(hex: 0xB8504E))
+        static let btc = Color(UIColor(hex: 0xC4832F))
 
         /// Brand: the logo's pale sky blue, and the night navy it sits on
         /// (the launch screen, the splash and the welcome screen). Fixed in
@@ -98,6 +99,8 @@ enum Theme {
     enum Layout {
         /// One column of forms, cards and text.
         static let readable: CGFloat = 560
+        /// Tallest a full-height step (PIN pad, setup steps) grows: on an iPad it stays one group in the middle.
+        static let stepMaxHeight: CGFloat = 780
         /// A two-column dashboard stops growing here.
         static let wideContent: CGFloat = 1120
         /// Below this container width, two-column screens fall back to one column.

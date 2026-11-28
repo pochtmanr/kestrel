@@ -9,7 +9,26 @@ import Security
 enum Keychain {
     /// Unit tests run inside the app, on a simulator that may hold a real
     /// wallet: they get a Keychain of their own.
-    private static let service = NSClassFromString("XCTestCase") == nil ? "com.simnetiq.kestrel" : "com.simnetiq.kestrel.tests"
+    private static let service: String = {
+        if NSClassFromString("XCTestCase") != nil { return "com.simnetiq.kestrel.tests" }
+        return isPreview ? "com.simnetiq.kestrel.preview" : "com.simnetiq.kestrel"
+    }()
+
+    /// `-welcome` (debug builds): onboarding runs against a throwaway Keychain,
+    /// so walking through it can't replace the wallet saved on this simulator.
+    static let isPreview: Bool = {
+        #if DEBUG
+        CommandLine.arguments.contains("-welcome")
+        #else
+        false
+        #endif
+    }()
+
+    /// Empties the throwaway Keychain, and only that one.
+    static func resetPreview() {
+        guard isPreview else { return }
+        deleteAll()
+    }
 
     struct Failure: Error { let status: OSStatus }
 

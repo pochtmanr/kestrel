@@ -35,29 +35,6 @@ struct SendStatusView: View {
 
 // MARK: - Pieces shared by every state
 
-/// The big round symbol at the top of each state.
-private struct StatusBadge: View {
-    let symbol: String
-    let tint: Color
-    var spinning = false
-
-    var body: some View {
-        ZStack {
-            Circle().fill(tint.opacity(0.14))
-            if spinning {
-                ProgressView().controlSize(.large).tint(tint)
-            } else {
-                Image(systemName: symbol)
-                    .font(.system(size: 38, weight: .semibold))
-                    .foregroundStyle(tint)
-                    .symbolEffect(.bounce, value: symbol)
-            }
-        }
-        .frame(width: 96, height: 96)
-        .accessibilityHidden(true)
-    }
-}
-
 /// Amount and recipient of the transfer, on every state.
 private struct TransferSummary: View {
     let submission: SendSubmission

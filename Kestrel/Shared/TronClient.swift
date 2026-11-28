@@ -76,7 +76,7 @@ struct TronClient: Sendable {
     static let base = URL(string: "https://api.trongrid.io")!
 
     /// TronGrid project key: lifts the low keyless rate limit (HTTP 429).
-    /// A client key by design, like the Supabase anon key: it ships inside the
+    /// A client key by design: it ships inside the
     /// app and only identifies the project for quota, it grants no access.
     static let apiKey = "4a694370-15a4-41e6-94d4-5f976b5e33ae"
 

@@ -6,3 +6,9 @@ xcuserdata/
 fastlane/report.xml
 fastlane/screenshot-studio/out/
 fastlane/upload/
+
+# App Review contact (PII; keep local)
+fastlane/metadata/review_information/first_name.txt
+fastlane/metadata/review_information/last_name.txt
+fastlane/metadata/review_information/phone_number.txt
+fastlane/metadata/review_information/email_address.txt

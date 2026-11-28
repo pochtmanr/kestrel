@@ -1,12 +1,12 @@
 # fastlane: Kastrel Wallet store listing and release build
 
-App Store metadata, screenshots and the release build for `com.simnetiq.kestrel` ("Kastrel Wallet",
-Simnetiq Ltd; "Kestrel" is the code name). No lane submits for review or releases
-(`submit_for_review: false`, `automatic_release: false`): a person presses Submit in App Store
-Connect. Run the lanes from the repo root.
+App Store metadata, screenshots and the release build for `com.simnetiq.kestrel` ("Kastrel –
+Self-Custody Wallet", Simnetiq Ltd; "Kestrel" is the code name). No lane submits for review or
+releases (`submit_for_review: false`, `automatic_release: false`): a person presses Submit in App
+Store Connect. Run the lanes from the repo root.
 
 > The app record must exist in App Store Connect first (bundle ID `com.simnetiq.kestrel`, name
-> "Kastrel Wallet"); every upload lane fails until it does.
+> "Kastrel – Self-Custody Wallet"); every upload lane fails until it does.
 
 ## Lanes
 

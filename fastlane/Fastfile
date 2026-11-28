@@ -86,8 +86,9 @@ platform :ios do
       clean: true,
       export_method: "app-store",
       export_options: { signingStyle: "automatic", teamID: TEAM_ID, manageAppVersionAndBuildNumber: false },
+      # Only xcargs: gym also appends them on export; putting the same flags in
+      # export_xcargs makes xcodebuild reject the duplicated -authenticationKeyPath.
       xcargs: signing_xcargs,
-      export_xcargs: signing_xcargs,
       derived_data_path: repo_path("build/release-derived"),
       archive_path: repo_path("build/release/Kestrel.xcarchive"),
       output_directory: repo_path("build/release"),

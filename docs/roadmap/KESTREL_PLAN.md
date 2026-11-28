@@ -5,7 +5,7 @@
 | Product | **Wallet only**: a self-custody USDT (TRON) wallet. No card, no fiat top-ups, no KYC |
 | Publisher | **Simnetiq Ltd**, its own App Store **organization** account (guideline 3.1.5) |
 | Audience | International, English UI at launch |
-| Name | **Kestrel** in code, **Kastrel** to users and **Kastrel Wallet** on the App Store (kastrel.xyz; the code name was chosen 2026-11-25). Nearby names exist: "Kestrl – Ethical Finance" (Kestrl LTD) and a Solana DeFi product called Kestrel. **Run a trademark search before submission** |
+| Name | **Kestrel** in code, **Kastrel** to users and **Kastrel – Self-Custody Wallet** on the App Store (kastrel.xyz; the code name was chosen 2026-11-25). Nearby names exist: "Kestrl – Ethical Finance" (Kestrl LTD) and a Solana DeFi product called Kestrel. **Run a trademark search before submission** |
 | IDs | `com.simnetiq.kestrel` (+ `.widget`, `.tests`), app group `group.com.simnetiq.kestrel`, no URL scheme, team `F7YY9U667A` |
 | Version | 1.0.0 (1) |
 

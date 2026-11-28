@@ -2,15 +2,16 @@ Kastrel Wallet is a self-custody (non-custodial) wallet for USDT and TRX on the 
 
 How to review:
 1. Launch the app and tap "Create a new wallet".
-2. The app shows a 12-word recovery phrase. Tap "Continue" (writing it down is only needed to keep using the wallet later).
-3. Create a 6-digit PIN and enter it again to confirm. The app then offers Face ID; either choice is fine.
-4. You are now on the home screen of a new, empty wallet on TRON mainnet.
+2. The app shows a 12-word recovery phrase. Please note the words down (a screenshot or a note is fine for the review), then tap "I've written them down".
+3. The app asks for three of the words by their position, for example "Word 4". Tap the right word for each. A wrong pick only asks again, and "Show the words again" goes back to the phrase.
+4. Create a 6-digit PIN and enter it again to confirm. The app then offers Face ID; either choice is fine.
+5. You are now on the home screen of a new, empty wallet on TRON mainnet.
 
 What can be reviewed without funds:
 - Home: USDT and TRX balances (zero) and the Currencies card.
 - Receive: the wallet's TRON address as a QR code, sharing it, and requesting a specific amount.
 - Send: entering or pasting a TRON address, scanning a QR code, entering an amount and the address and network-fee checks. Because the new wallet holds no USDT or TRX, the app stops before a transfer can be broadcast and says why (the amount is more than the balance, or there is not enough TRX for the network fee).
-- Currencies: USDT and TRX price charts, market stats and the coin screens.
+- Currencies: USDT and TRX price charts, market stats and the coin screens. Bitcoin is listed for its price, chart and price alerts only: the wallet cannot hold, send or receive Bitcoin, and the app says so on that screen. Nothing is bought, sold or exchanged in the app.
 - Activity: the empty state, charts, filters and search (they fill in once the wallet has transfers).
 - Widgets: add the Kastrel balance widget to the Home Screen or Lock Screen.
 - Settings: viewing the recovery phrase (after the PIN), changing the PIN, Face ID, and erasing the wallet from this device.

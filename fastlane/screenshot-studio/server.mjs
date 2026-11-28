@@ -168,9 +168,15 @@ async function launchBrowser() {
 async function exportShots({ variants, devices, locales: locs, format }, write) {
   const p = project();
   const jobs = [];
+  const skipped = [];
   for (const v of variants) for (const loc of locs) for (const dk of devices) {
     const d = p.devices[dk];
-    slidesFor(p, dk, v).forEach((sl, i) => {
+    // A slide with no raw shot renders the "Screenshot missing" placeholder: fine in the studio,
+    // never something to export, because the export goes to the App Store.
+    const all = slidesFor(p, dk, v);
+    const ready = all.filter((sl) => shotFor(loc, dk, sl.id));
+    for (const sl of all) if (!ready.includes(sl)) skipped.push(`${v}/${loc}/${dk}/${sl.id}`);
+    ready.forEach((sl, i) => {
       const n = String(i + 1).padStart(2, "0");
       jobs.push({
         url: `http://localhost:${PORT}/render?device=${dk}&slide=${sl.id}&variant=${v}&locale=${loc}`,
@@ -180,6 +186,7 @@ async function exportShots({ variants, devices, locales: locs, format }, write) 
     });
   }
   write(`${jobs.length} screenshots → ${OUT}\n`);
+  if (skipped.length) write(`Left out (no raw screenshot): ${skipped.join(", ")}\n`);
   const browser = await launchBrowser();
   const t0 = Date.now(); let done = 0;
   try {

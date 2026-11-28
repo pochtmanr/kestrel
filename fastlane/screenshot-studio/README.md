@@ -1,6 +1,6 @@
 # Screenshot Studio
 
-Local generator for the Kestrel Wallet App Store screenshots: iPhone 6.9″, iPad 13″ and iPhone Duo,
+Local generator for the Kastrel Wallet App Store screenshots: iPhone 6.9″, iPad 13″ and iPhone Duo,
 every store locale, two variants (A "Night", C "Big type").
 
 ```sh
@@ -48,7 +48,8 @@ wrong orientation keeps the configured frame and gets cropped (top-aligned).
   with an alpha channel.
 
 Without raw shots every slide renders a striped "Screenshot missing" placeholder, so layout and copy can
-be checked before capture.
+be checked before capture. An export leaves those slides out and says which, so a placeholder
+never reaches the App Store.
 
 ## Export → fastlane
 

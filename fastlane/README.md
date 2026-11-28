@@ -1,16 +1,20 @@
-# fastlane: Kestrel Wallet store listing
+# fastlane: Kastrel Wallet store listing and release build
 
-App Store metadata and screenshots for `com.simnetiq.kestrel` ("Kestrel Wallet", Simnetiq Ltd).
-These lanes never build, upload a binary or submit for review (`submit_for_review: false`,
-`automatic_release: false`). Run them from the repo root.
+App Store metadata, screenshots and the release build for `com.simnetiq.kestrel` ("Kastrel Wallet",
+Simnetiq Ltd; "Kestrel" is the code name). No lane submits for review or releases
+(`submit_for_review: false`, `automatic_release: false`): a person presses Submit in App Store
+Connect. Run the lanes from the repo root.
 
-> The App Store Connect app record does not exist yet. Create it in App Store Connect first
-> (bundle ID `com.simnetiq.kestrel`, name "Kestrel Wallet"); every lane fails until it does.
+> The app record must exist in App Store Connect first (bundle ID `com.simnetiq.kestrel`, name
+> "Kastrel Wallet"); every upload lane fails until it does.
 
 ## Lanes
 
 | Lane | What it does |
 |---|---|
+| `fastlane ios release` | the whole upload: `build_release`, `upload_build`, `upload_metadata`, `upload_screenshots`. Refuses to start without the reviewer contact files |
+| `fastlane ios build_release` | archives the Release build and exports a signed App Store `.ipa` to `build/release/`. Uploads nothing |
+| `fastlane ios upload_build` | uploads that `.ipa`. No metadata, no submission |
 | `fastlane ios upload_metadata` | everything in `metadata/`: name, subtitle, description, keywords, promo text, release notes, URLs, copyright, category, review notes. No screenshots |
 | `fastlane ios upload_release_text` | only promotional text + release notes (`metadata-release-text/`, symlinks into `metadata/`) |
 | `fastlane ios upload_screenshots` | iPhone 6.9″ + iPad 13″ from `screenshots/<locale>/`; replaces the sets of every locale on disk |
@@ -28,6 +32,8 @@ Screenshots come from `screenshot-studio/` (see its README): export, then `scrip
 | `ASC_ISSUER_ID` | all | API key issuer ID |
 | `ASC_KEY_FILEPATH` | all | path to the `.p8`, kept outside the repo |
 | `ASC_APP_VERSION` | all except `download_metadata` | the version record in App Store Connect, e.g. `1.0.0` |
+| `SKIP_RELEASE_NOTES` | `upload_metadata`, `release` | `1` for an app's first version: uploads the metadata without `release_notes.txt` |
+| `IPA_PATH` | `upload_build` | default `build/release/Kestrel.ipa` |
 | `SCREENSHOTS_PATH` | `upload_screenshots` | default `fastlane/screenshots` |
 | `DUO_PATH` | `upload_duo_screenshots` | default `fastlane/screenshots-duo` |
 
@@ -38,11 +44,16 @@ already released, version. Check the record before every upload.
 
 ## Before the first upload
 
-- `support_url.txt`, `privacy_url.txt` and `marketing_url.txt` are `TODO` placeholders, because
-  `SupportConfig` in the app has no URLs yet. `upload_metadata` refuses to run while any `TODO` is left.
-  Remove `marketing_url.txt` if there is no marketing page.
-- App Store Connect does not allow "What's New" on an app's first version. If deliver rejects
-  `release_notes.txt` for 1.0.0, move it out of `metadata/en-US/` for that upload.
+- The support, privacy and marketing URLs point at kastrel.xyz. Check that those pages answer over
+  HTTPS before submitting: App Review opens them.
+- Add the reviewer's contact to `metadata/review_information/`: `first_name.txt`, `last_name.txt`,
+  `phone_number.txt` (with country code) and `email_address.txt`.
+- App Store Connect does not allow "What's New" on an app's first version: run the 1.0.0 upload with
+  `SKIP_RELEASE_NOTES=1`.
+- Signing is automatic. `build_release` passes the API key to `xcodebuild`, which creates the
+  distribution certificate and the profiles for the app and the widget (both use the app group) if
+  they are missing. The key needs the Admin or App Manager role with access to certificates.
+- Age rating, App Privacy answers and the list of countries are set by hand in App Store Connect.
 
 ## Adding a locale
 

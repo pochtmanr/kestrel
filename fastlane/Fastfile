@@ -1,5 +1,6 @@
-# Kestrel Wallet: App Store metadata and screenshots. Nothing here builds, uploads a binary or submits
-# for review. Run from the repo root: `fastlane ios <lane>`. See fastlane/README.md.
+# Kastrel Wallet (code name Kestrel): App Store metadata, screenshots and the release build.
+# Nothing here submits for review or releases: that button is pressed by a person in App Store Connect.
+# Run from the repo root: `fastlane ios <lane>`. See fastlane/README.md.
 
 # fastlane/README.md is hand-written; don't let fastlane regenerate it after every lane.
 skip_docs
@@ -36,6 +37,39 @@ def asc_app_version
   required_env("ASC_APP_VERSION", "Set it to the App Store Connect version record you are editing, e.g. ASC_APP_VERSION=1.0.0.")
 end
 
+TEAM_ID = "F7YY9U667A".freeze
+IPA_PATH = "build/release/Kestrel.ipa".freeze
+
+# App Store Connect refuses "What's New" on an app's first version, and deliver then fails the whole
+# upload. With SKIP_RELEASE_NOTES=1 the metadata goes up from a copy without release_notes.txt.
+def metadata_for_upload
+  source = repo_path("fastlane/metadata")
+  return source unless ENV["SKIP_RELEASE_NOTES"] == "1"
+  copy = repo_path("fastlane/upload/metadata")
+  FileUtils.rm_rf(copy)
+  FileUtils.mkdir_p(File.dirname(copy))
+  FileUtils.cp_r(source, copy)
+  Dir[File.join(copy, "**", "release_notes.txt")].each { |f| File.delete(f) }
+  copy
+end
+
+# App Review can't be asked to review without someone to call.
+def ensure_review_contact!(metadata_path)
+  missing = %w[first_name last_name phone_number email_address].reject do |field|
+    file = File.join(metadata_path, "review_information", "#{field}.txt")
+    File.exist?(file) && !File.read(file).strip.empty?
+  end
+  UI.user_error!("Reviewer contact missing in fastlane/metadata/review_information/: #{missing.join(', ')}") unless missing.empty?
+end
+
+# xcodebuild signs with the same API key fastlane uploads with: it creates the distribution
+# certificate and the two App IDs' profiles (app + widget, App Groups) when they don't exist yet.
+def signing_xcargs
+  key = File.expand_path(required_env("ASC_KEY_FILEPATH"))
+  "-allowProvisioningUpdates -authenticationKeyPath #{key.shellescape} " \
+    "-authenticationKeyID #{required_env('ASC_KEY_ID')} -authenticationKeyIssuerID #{required_env('ASC_ISSUER_ID')}"
+end
+
 # deliver uploads whatever text it finds, so a TODO placeholder would end up on the store page.
 def ensure_no_placeholders!(metadata_path)
   hits = Dir[File.join(metadata_path, "**", "*.txt")].select { |f| File.read(f).include?("TODO") }
@@ -43,6 +77,53 @@ def ensure_no_placeholders!(metadata_path)
 end
 
 platform :ios do
+  desc "Archive the Release build and export a signed App Store .ipa to build/release/. Uploads nothing"
+  lane :build_release do
+    build_app(
+      project: repo_path("Kestrel.xcodeproj"),
+      scheme: "Kestrel",
+      configuration: "Release",
+      clean: true,
+      export_method: "app-store",
+      export_options: { signingStyle: "automatic", teamID: TEAM_ID, manageAppVersionAndBuildNumber: false },
+      xcargs: signing_xcargs,
+      export_xcargs: signing_xcargs,
+      derived_data_path: repo_path("build/release-derived"),
+      archive_path: repo_path("build/release/Kestrel.xcarchive"),
+      output_directory: repo_path("build/release"),
+      output_name: "Kestrel.ipa"
+    )
+  end
+
+  desc "Upload the .ipa from build_release to App Store Connect. No metadata, no submission"
+  lane :upload_build do
+    ipa = repo_path(ENV.fetch("IPA_PATH", IPA_PATH))
+    UI.user_error!("No build at #{ipa}. Run `fastlane ios build_release` first.") unless File.exist?(ipa)
+    deliver(
+      api_key: asc_api_key,
+      app_identifier: APP_ID,
+      platform: "ios",
+      ipa: ipa,
+      skip_metadata: true,
+      skip_screenshots: true,
+      force: true,
+      run_precheck_before_submit: false,
+      submit_for_review: false,
+      automatic_release: false
+    )
+  end
+
+  desc "The whole upload: build, then the binary, metadata and screenshots. Stops before Submit for Review"
+  lane :release do
+    ensure_no_placeholders!(repo_path("fastlane/metadata"))
+    ensure_review_contact!(repo_path("fastlane/metadata"))
+    asc_app_version
+    build_release
+    upload_build
+    upload_metadata
+    upload_screenshots
+  end
+
   desc "Upload all metadata (text, URLs, review notes, copyright, category). No screenshots"
   lane :upload_metadata do
     ensure_no_placeholders!(repo_path("fastlane/metadata"))
@@ -51,7 +132,7 @@ platform :ios do
       app_identifier: APP_ID,
       platform: "ios",
       app_version: asc_app_version,
-      metadata_path: repo_path("fastlane/metadata"),
+      metadata_path: metadata_for_upload,
       skip_binary_upload: true,
       skip_screenshots: true,
       force: true,

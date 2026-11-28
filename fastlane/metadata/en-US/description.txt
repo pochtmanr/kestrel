@@ -28,12 +28,13 @@ USDT AND TRX AT A GLANCE
 - Portfolio value with 24-hour change
 - Price charts, market stats and your position for each coin
 - How many transfers your TRX balance can pay for
+- Bitcoin price, chart and price alerts, for reference only (Kastrel Wallet does not hold Bitcoin)
 
 WIDGETS
 - Home Screen and Lock Screen widgets show your USDT balance without opening the app
 
 GOOD TO KNOW
-- Kastrel Wallet supports USDT (TRC-20) and TRX on TRON only. USDT sent on another network, such as Ethereum or BNB Chain, will be lost
+- Kastrel Wallet supports USDT (TRC-20) and TRX on TRON only. USDT sent on another network, such as Ethereum or BNB Chain, will be lost. It cannot hold Bitcoin
 - Sending USDT needs a small TRX balance for network fees
 - Transfers on the blockchain cannot be reversed. Check the address before you send
 - Keep your recovery phrase offline. It is the only way to restore your wallet, and nobody can recover it for you

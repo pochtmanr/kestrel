@@ -13,10 +13,12 @@ final class MarketTests: XCTestCase {
           "ath":1.32,"ath_date":"2018-07-24T00:00:00.000Z","sparkline_in_7d":{"price":[1.0,1.001,0.999]}},
          {"id":"tron","current_price":0.2431,"price_change_percentage_24h":2.37,"ath":0.4313,
           "ath_date":"2024-12-04T00:00:00Z","sparkline_in_7d":{"price":[]}},
-         {"id":"bitcoin","current_price":90000}]
+         {"id":"bitcoin","current_price":90000},
+         {"id":"dogecoin","current_price":0.2}]
         """
         let quotes = try MarketParser.quotes(from: Data(json.utf8))
-        XCTAssertEqual(quotes.count, 2, "unknown ids are ignored")
+        XCTAssertEqual(quotes.count, 3, "unknown ids are ignored")
+        XCTAssertEqual(quotes[.btc]?.price, 90000)
         let usdt = try XCTUnwrap(quotes[.usdt])
         XCTAssertEqual(usdt.price, 1.0002)
         XCTAssertEqual(usdt.change24h, 0.012, "the in-currency change wins")
@@ -132,6 +134,7 @@ final class MarketTests: XCTestCase {
         XCTAssertEqual(PriceRange.year.cacheLifetime, 300)
         XCTAssertEqual(TokenKind.usdt.krakenPair, "USDTUSD")
         XCTAssertEqual(TokenKind.trx.krakenPair, "TRXUSD")
+        XCTAssertEqual(TokenKind.btc.krakenPair, "XBTUSD")
     }
 
     func testChartCacheRoundTrip() throws {
@@ -209,12 +212,36 @@ final class MarketTests: XCTestCase {
     func testSortOrders() {
         let values: [TokenKind: Double] = [.usdt: 10, .trx: 20]
         let changes: [TokenKind: Double] = [.usdt: 0.01]
-        let all = TokenKind.allCases
+        let all = TokenKind.held
         XCTAssertEqual(CoinSort.value.sorted(all, value: { values[$0] }, change: { changes[$0] }), [.trx, .usdt])
         XCTAssertEqual(CoinSort.name.sorted(all, value: { values[$0] }, change: { changes[$0] }), [.trx, .usdt])
         XCTAssertEqual(CoinSort.change.sorted(all, value: { values[$0] }, change: { changes[$0] }), [.usdt, .trx],
                        "a coin without a change goes last")
         XCTAssertEqual(CoinSort.value.sorted(all, value: { _ in nil }, change: { _ in nil }), all, "ties keep registry order")
+    }
+
+    func testListedCoinSortsAfterHeldCoinsByValue() {
+        // A price-only coin has no value to sort by, whatever its price.
+        let values: [TokenKind: Double] = [.usdt: 0, .trx: 0]
+        XCTAssertEqual(CoinSort.value.sorted(TokenKind.allCases, value: { values[$0] }, change: { _ in nil }), [.usdt, .trx, .btc])
+        XCTAssertEqual(CoinSort.name.sorted(TokenKind.allCases, value: { values[$0] }, change: { _ in nil }), [.btc, .trx, .usdt])
+    }
+
+    // MARK: Held and listed coins
+
+    func testBitcoinIsListedButNotHeld() {
+        XCTAssertEqual(TokenKind.held, [.usdt, .trx])
+        XCTAssertFalse(TokenKind.btc.isHeld)
+        XCTAssertTrue(TokenKind.allCases.contains(.btc))
+        XCTAssertTrue(TokenKind.btc.matches("bitcoin"))
+        XCTAssertEqual(TokenKind.btc.coingeckoID, "bitcoin")
+    }
+
+    func testReceiveNeverNamesBitcoin() {
+        // Even if asked, a payment request can't be built for a coin the wallet has no address for.
+        let payload = ReceiveLogic.paymentPayload(address: "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7", token: .btc, units: 1_000_000)
+        XCTAssertFalse(payload.localizedCaseInsensitiveContains("btc"))
+        XCTAssertFalse(payload.localizedCaseInsensitiveContains("bitcoin"))
     }
 
     // MARK: Formatting

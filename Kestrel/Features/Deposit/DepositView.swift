@@ -52,7 +52,8 @@ struct DepositView: View {
         #if DEBUG
         DebugHooks.launchState(token: &token, units: &units)
         #endif
-        _selected = State(initialValue: token)
+        // Only a coin the wallet holds can be received.
+        _selected = State(initialValue: token.isHeld ? token : .usdt)
         _requestUnits = State(initialValue: units)
     }
 
@@ -461,6 +462,9 @@ struct DepositView: View {
             return tr("My USDT address on the TRON network (TRC-20):\n\(address)\n\nSend only USDT on TRON (TRC-20). Other networks lose the funds.")
         case (.trx, nil):
             return tr("My TRX address on the TRON network:\n\(address)")
+        case (.btc, _):
+            // Unreachable: `selected` is always a held coin. Never describe the address as a Bitcoin one.
+            return address
         }
     }
 
@@ -1205,6 +1209,8 @@ private struct NetworkWarning: View {
             case .trx:
                 Text("TRX pays the network fee when you send USDT: about 7–14 TRX per transfer. When withdrawing from an exchange, choose the TRON (TRX) network.")
                 Text("You have \(TRX.format(sun: trxSun)) TRX, enough for about \(transfersLeft) transfers. USDT (TRC-20) arrives at this same address.")
+            case .btc:
+                EmptyView()
             }
         }
         .font(.footnote)
@@ -1431,6 +1437,7 @@ private struct DebugHooks {
         let amount = short ? max(full * 3 / 5, 1) : full
         switch token {
         case .trx: return ([], Int64(amount))
+        case .btc: return nil
         case .usdt:
             let transfer = TokenTransfer(id: "f0e1d2c3b4a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1",
                                          date: .now, from: "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7", to: me,

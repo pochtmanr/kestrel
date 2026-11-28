@@ -389,6 +389,12 @@ enum MarketDemo {
                           rank: 10, circulatingSupply: 86_180_000_000, totalSupply: 86_180_000_000, maxSupply: nil,
                           allTimeLow: 0.00180434, allTimeLowDate: Date(timeIntervalSince1970: 1_510_444_800),
                           athChangePercent: -43.6, change30d: 8.4, change1y: 21.7),
+        .btc: MarketQuote(price: 97_250, change24h: 1.12, change7d: 3.4, sparkline: series(base: 94_000, swing: 520, count: 168, seed: 5, trend: 3_250).map(\.usd),
+                          marketCap: 1_930_000_000_000, volume24h: 48_700_000_000, high24h: 97_980, low24h: 95_640,
+                          allTimeHigh: 126_080, allTimeHighDate: Date(timeIntervalSince1970: 1_759_708_800),
+                          rank: 1, circulatingSupply: 19_950_000, totalSupply: 19_950_000, maxSupply: 21_000_000,
+                          allTimeLow: 67.81, allTimeLowDate: Date(timeIntervalSince1970: 1_373_068_800),
+                          athChangePercent: -22.9, change30d: -6.1, change1y: 2.8),
     ]
 
     static func chart(for token: TokenKind, range: PriceRange, now: Date = .now) -> [PricePoint] {
@@ -408,6 +414,11 @@ enum MarketDemo {
         case (.trx, _):
             points = series(base: 0.2431 / (1 + 0.04 * Double(range.days) / 90), swing: 0.003 * sqrt(Double(range.days)) / 3,
                             count: count, seed: UInt64(range.days) + 23, trend: 0.2431 - 0.2431 / (1 + 0.04 * Double(range.days) / 90))
+        case (.btc, .fiveYears):
+            points = series(base: 19_000, swing: 1_200, count: count, seed: UInt64(range.days) + 37, trend: 97_250 - 19_000)
+        case (.btc, _):
+            points = series(base: 97_250 / (1 + 0.03 * Double(range.days) / 90), swing: 180 * sqrt(Double(range.days)),
+                            count: count, seed: UInt64(range.days) + 37, trend: 97_250 - 97_250 / (1 + 0.03 * Double(range.days) / 90))
         }
         // End exactly on the quote, as live data does.
         let shift = (quotes[token]?.price ?? 0) - (points.last?.usd ?? 0)
@@ -418,6 +429,7 @@ enum MarketDemo {
         switch (token, range) {
         case (.usdt, .fiveYears): typicalVolume = 940_000_000
         case (.trx, .fiveYears): typicalVolume = 21_000_000
+        case (.btc, .fiveYears): typicalVolume = 1_150_000_000
         default: typicalVolume = quotes[token]?.volume24h ?? 0
         }
         let wobble = series(base: 1, swing: 0.35, count: count, seed: UInt64(range.days) + 41)

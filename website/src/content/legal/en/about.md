@@ -12,7 +12,7 @@ description: What {{appName}} is, what it is not, how it works, and who publishe
 - **Receives** USDT at your own TRON address, shown as text and as a QR code.
 - **Keeps a history** of your transfers, with a note or a name for an address if you add one.
 - **Shows your balance in a widget** on the Home Screen and the Lock Screen.
-- **Shows market prices and charts** for USDT and TRX, for information only.
+- **Shows market prices and charts** for USDT and TRX, and for Bitcoin (price only: the wallet can't hold Bitcoin), for information only.
 - **Sends price alerts** that you set yourself. They are checked on your device and delivered as local notifications.
 
 ## What it is not

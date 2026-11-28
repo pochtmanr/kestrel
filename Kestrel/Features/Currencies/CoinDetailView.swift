@@ -42,11 +42,12 @@ struct CoinDetailView: View {
                     performanceCard
                     alertsRow
                 } trailing: {
-                    positionCard
+                    if token.isHeld { positionCard } else { priceOnlyCard }
                     if quote != nil { marketCard }
                     switch token {
                     case .usdt: transfersCard
                     case .trx: fuelCard
+                    case .btc: EmptyView()
                     }
                 }
             }
@@ -110,15 +111,25 @@ struct CoinDetailView: View {
     private var header: some View {
         VStack(spacing: 10) {
             TokenIcon(token: token, size: 64)
-            Text(verbatim: hideBalance ? "•••• \(token.symbol)" : "\(holding.amount) \(token.symbol)")
-                .font(Theme.Typography.amount(36, weight: .bold).monospacedDigit())
-                .foregroundStyle(Theme.Palette.textPrimary)
-                .contentTransition(.numericText())
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-            if let value = holding.usdValue(price) {
-                Text(verbatim: hideBalance ? "≈ ••••" : "≈ \(USDPrice.format(value))")
-                    .font(.subheadline.monospacedDigit())
+            if token.isHeld {
+                Text(verbatim: hideBalance ? "•••• \(token.symbol)" : "\(holding.amount) \(token.symbol)")
+                    .font(Theme.Typography.amount(36, weight: .bold).monospacedDigit())
+                    .foregroundStyle(Theme.Palette.textPrimary)
+                    .contentTransition(.numericText())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                if let value = holding.usdValue(price) {
+                    Text(verbatim: hideBalance ? "≈ ••••" : "≈ \(USDPrice.format(value))")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(Theme.Palette.textSecondary)
+                }
+            } else {
+                // A coin the wallet doesn't hold: its name where the balance would be.
+                Text(verbatim: token.symbol)
+                    .font(Theme.Typography.amount(36, weight: .bold))
+                    .foregroundStyle(Theme.Palette.textPrimary)
+                Text("Price only")
+                    .font(.subheadline)
                     .foregroundStyle(Theme.Palette.textSecondary)
             }
         }
@@ -152,6 +163,12 @@ struct CoinDetailView: View {
                     Label("About fees", systemImage: "info.circle")
                 }
                 .buttonStyle(SecondaryButtonStyle())
+            case .btc:
+                // Nothing to send or receive: the one thing to do with a listed coin.
+                NavigationLink(value: HomeRoute.alerts(token)) {
+                    Label("Set a price alert", systemImage: "bell")
+                }
+                .buttonStyle(PrimaryButtonStyle())
             }
         }
     }
@@ -310,7 +327,7 @@ struct CoinDetailView: View {
 
     private var positionCard: some View {
         let value = holding.usdValue(price)
-        let portfolio = Portfolio(holdings: TokenKind.allCases.map(app.holding(of:)), prices: app.prices)
+        let portfolio = Portfolio(holdings: TokenKind.held.map(app.holding(of:)), prices: app.prices)
         let share = portfolio.slices.first { $0.token == token }?.share
         let today: Double? = {
             guard let value, let change = price?.change24h, change > -100 else { return nil }
@@ -332,6 +349,23 @@ struct CoinDetailView: View {
             }
             InfoRow("Network") { Text(token.network) }
             InfoRow("Used for") { Text(token.usedFor) }
+        }
+    }
+
+    /// Shown in place of "Your position" for a coin the wallet doesn't hold, so
+    /// nobody reads the price screen as a place to keep that coin.
+    private var priceOnlyCard: some View {
+        InfoCard(title: "Price only") {
+            VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                Text("\(Brand.name) shows the \(token.name) price, chart and alerts. It can't hold, send or receive \(token.name).")
+                Text("Never send \(token.name) to your \(Brand.name) address. It is a TRON address, and the coins would be lost.")
+                    .foregroundStyle(Theme.Palette.warning)
+            }
+            .font(.subheadline)
+            .foregroundStyle(Theme.Palette.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
         }
     }
 

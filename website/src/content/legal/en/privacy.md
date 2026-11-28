@@ -53,7 +53,7 @@ The app connects directly from your device to the services below. These requests
 | Service | What it receives | Why |
 |---|---|---|
 | **TronGrid** (TRON network API) | Your public wallet address, the transfers you sign and broadcast, and your IP address | To read your balance and history, estimate network fees, and send your transfers to the TRON network |
-| **CoinGecko** | The names of the coins (USDT, TRX) and your IP address. Never your wallet address | To show prices and charts |
+| **CoinGecko** | The names of the coins (USDT, TRX, BTC) and your IP address. Never your wallet address | To show prices and charts |
 | **Kraken** (public market data) | The names of the coins and your IP address. Never your wallet address | To show long-range price charts |
 | **Tronscan** | The transaction you choose to view, and your IP address | Only when you tap a link to see a transaction in your browser |
 | **Apple** | Whatever Apple collects when you download and use apps from the App Store | Distribution of the app. If you have agreed to share analytics with developers in iOS settings, Apple gives us aggregated, anonymous usage and crash statistics |

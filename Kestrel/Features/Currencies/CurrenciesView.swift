@@ -15,7 +15,7 @@ struct CurrenciesView: View {
     private var tokens: [TokenKind] {
         let matching = TokenKind.allCases.filter { $0.matches(query) }
         return sort.sorted(matching,
-                           value: { app.holding(of: $0).usdValue(app.prices[$0]) },
+                           value: { $0.isHeld ? app.holding(of: $0).usdValue(app.prices[$0]) : nil },
                            change: { app.prices[$0]?.change24h })
     }
 
@@ -24,7 +24,7 @@ struct CurrenciesView: View {
             // Wide screens: the portfolio beside the coin list.
             AdaptiveColumns(spacing: Theme.Spacing.l, leadingFraction: 0.45) {
                 if !searching {
-                    PortfolioHeader(portfolio: Portfolio(holdings: TokenKind.allCases.map(app.holding(of:)), prices: app.prices),
+                    PortfolioHeader(portfolio: Portfolio(holdings: TokenKind.held.map(app.holding(of:)), prices: app.prices),
                                     hasPrices: !app.prices.isEmpty,
                                     hidden: $hideBalance)
                 }
@@ -233,14 +233,21 @@ private struct CoinRow: View {
                     .frame(height: 26)
             }
             VStack(alignment: .trailing, spacing: 2) {
-                Text(verbatim: hidden ? "••••" : holding.amount)
-                    .font(.body.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(Theme.Palette.textPrimary)
-                    .contentTransition(.numericText())
-                if let value = holding.usdValue(price) {
-                    Text(verbatim: hidden ? "••••" : USDPrice.format(value))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(Theme.Palette.textSecondary)
+                if token.isHeld {
+                    Text(verbatim: hidden ? "••••" : holding.amount)
+                        .font(.body.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Theme.Palette.textPrimary)
+                        .contentTransition(.numericText())
+                    if let value = holding.usdValue(price) {
+                        Text(verbatim: hidden ? "••••" : USDPrice.format(value))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(Theme.Palette.textSecondary)
+                    }
+                } else {
+                    // No balance to show: a zero would read as an empty Bitcoin wallet.
+                    Text("Price only")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.Palette.textTertiary)
                 }
             }
             .lineLimit(1)
@@ -261,7 +268,9 @@ private struct CoinRow: View {
 
     private var accessibilityText: String {
         var parts = [token.symbol]
-        if !hidden {
+        if !token.isHeld {
+            parts.append(tr("price only"))
+        } else if !hidden {
             parts.append(holding.amount)
             if let value = holding.usdValue(price) { parts.append(tr("about \(USDPrice.format(value))")) }
         }

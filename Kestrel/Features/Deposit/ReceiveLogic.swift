@@ -22,6 +22,7 @@ enum ReceiveLogic {
         switch token {
         case .usdt: uri += "&token=\(USDT.contract)"
         case .trx: uri += "&token=TRX"
+        case .btc: break // never requested: the wallet has no Bitcoin address
         }
         return uri
     }

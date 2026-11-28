@@ -1,15 +1,32 @@
 import SwiftUI
 
-/// Every coin the wallet knows. This is the registry the Currencies tab, the
+/// Every coin the app knows. This is the registry the Currencies tab, the
 /// coin screen and the market client iterate: a new coin is a new case here,
 /// its metadata below, and a balance source in `AppModel.holding(of:)`.
+///
+/// Not every coin is one the wallet can hold: Bitcoin is listed for its price,
+/// chart and alerts only (`isHeld`). Balances, the portfolio, Send and Receive
+/// go through `held`.
 enum TokenKind: String, CaseIterable, Hashable, Sendable {
-    case usdt, trx
+    case usdt, trx, btc
+
+    /// Whether the wallet keeps a balance of this coin. A coin that isn't held
+    /// has no address here, so it must never be offered for Send or Receive.
+    var isHeld: Bool {
+        switch self {
+        case .usdt, .trx: true
+        case .btc: false
+        }
+    }
+
+    /// The coins the wallet holds, in registry order.
+    static let held = allCases.filter(\.isHeld)
 
     var symbol: String {
         switch self {
         case .usdt: "USDT"
         case .trx: "TRX"
+        case .btc: "BTC"
         }
     }
 
@@ -17,6 +34,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: "Tether USD"
         case .trx: "TRON"
+        case .btc: "Bitcoin"
         }
     }
 
@@ -25,6 +43,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: "tether"
         case .trx: "tron"
+        case .btc: "bitcoin"
         }
     }
 
@@ -33,6 +52,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: "USDTUSD"
         case .trx: "TRXUSD"
+        case .btc: "XBTUSD" // Kraken's name for Bitcoin
         }
     }
 
@@ -40,6 +60,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: "TRON · TRC-20"
         case .trx: "TRON"
+        case .btc: "Bitcoin"
         }
     }
 
@@ -47,6 +68,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: "Payments and savings"
         case .trx: "Network fees"
+        case .btc: "Price tracking"
         }
     }
 
@@ -54,6 +76,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: Theme.Palette.usdt
         case .trx: Theme.Palette.trx
+        case .btc: Theme.Palette.btc
         }
     }
 
@@ -62,6 +85,7 @@ enum TokenKind: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .usdt: ["tether", "dollar", "stablecoin", "trc20", "trc-20"]
         case .trx: ["tron", "fee", "fees", "energy", "gas", "fuel"]
+        case .btc: ["bitcoin", "xbt", "satoshi", "sats"]
         }
     }
 
@@ -87,6 +111,10 @@ struct TokenIcon: View {
                     Image(systemName: "triangle.fill")
                         .font(.system(size: size * 0.36, weight: .bold))
                         .rotationEffect(.degrees(180))
+                        .foregroundStyle(.white)
+                case .btc:
+                    Image(systemName: "bitcoinsign")
+                        .font(.system(size: size * 0.5, weight: .bold))
                         .foregroundStyle(.white)
                 }
             }
@@ -114,6 +142,8 @@ extension AppModel {
         switch token {
         case .usdt: Holding(token: token, amount: USDT.format(units: usdtUnits), quantity: Double(usdtUnits) / 1_000_000)
         case .trx: Holding(token: token, amount: TRX.format(sun: trxSun), quantity: Double(trxSun) / 1_000_000)
+        // Not held: there is no Bitcoin balance to read.
+        case .btc: Holding(token: token, amount: "0", quantity: 0)
         }
     }
 

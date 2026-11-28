@@ -83,7 +83,7 @@ export default {
     leaves: [
       '你的公开钱包地址：发送给 TronGrid，用于读取余额和交易记录',
       '你已签名的转账：发送到 TRON 网络',
-      'USDT 和 TRX 的价格请求：发送给 CoinGecko，不含任何钱包信息',
+      'USDT、TRX 和比特币的价格请求：发送给 CoinGecko，不含任何钱包信息',
       '5 年价格走势图的请求：发送给 Kraken，仅包含币种名称',
     ],
     neverTitle: '应用里没有的东西',

@@ -83,7 +83,7 @@ export default {
     leaves: [
       'Your public wallet address, sent to TronGrid to read balances and history',
       'Transfers you have signed, sent to the TRON network',
-      'Requests for USDT and TRX prices, sent to CoinGecko with no wallet details',
+      'Requests for USDT, TRX and Bitcoin prices, sent to CoinGecko with no wallet details',
       'Requests for the 5-year price chart, sent to Kraken with coin names only',
     ],
     neverTitle: 'What the app does not have',

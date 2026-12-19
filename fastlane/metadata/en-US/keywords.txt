@@ -1,1 +1,1 @@
-trc20,trx,stablecoin,crypto,non-custodial,seed,phrase,dollar,usd,send,receive,qr,widget,address
+trc20,trx,crypto,non-custodial,seed,phrase,recovery,keys,qr,widget,address,transfer,pin,blockchain

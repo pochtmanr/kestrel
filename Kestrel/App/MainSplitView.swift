@@ -126,8 +126,8 @@ private struct SidebarSendButton: View {
     }
 }
 
-/// Who you are, one tap from copying: the address is on the home's menu on
-/// iPhone; here the sidebar always has room for it.
+/// Who you are, one tap from copying: on iPhone the address is in Settings
+/// and on Receive; here the sidebar always has room for it.
 private struct SidebarWalletFooter: View {
     @Environment(AppModel.self) private var app
     @State private var copied = false

@@ -92,7 +92,7 @@ private struct WelcomeView: View {
                 .accessibilityHidden(true)
                 .stagger(appeared, step: 1, reduceMotion: reduceMotion)
 
-            Text("Your dollars.\nYour keys.")
+            Text("Your USDT.\nYour keys.")
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
                 .lineSpacing(-2)
@@ -101,7 +101,7 @@ private struct WelcomeView: View {
                 .accessibilityAddTraits(.isHeader)
                 .stagger(appeared, step: 1, reduceMotion: reduceMotion)
 
-            Text("A USDT wallet that lives only on this phone. No account, no sign-up. Nobody else can move your money.")
+            Text("A USDT wallet that lives only on this device. No account, no sign-up. We never hold your keys.")
                 .font(.body)
                 .foregroundStyle(.white.opacity(0.72))
                 .padding(.top, 12)

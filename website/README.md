@@ -28,7 +28,7 @@ any of these are still placeholders:
 - `companyNumber`, `registeredOffice` (and confirm `registeredIn`)
 - `downloadUrl` (TestFlight or App Store link; while empty the site shows "Coming soon")
 
-Also create the mailboxes `support@`, `privacy@` and `security@kastrel.xyz`, and go through the lawyer
+Contact addresses all point at support@simnetiq.com. Go through the lawyer
 checklist in `docs/legal-research.md`.
 
 ## Where things are
@@ -79,6 +79,23 @@ picture, not generated at build time: if the home screen or the headline changes
 
 ## Deploy
 
-Any static host works, as long as it serves `404.html` for unknown paths (Vercel does). On Vercel, set the project root to `website/`; the framework is detected
-automatically. Point kastrel.xyz at the project. The privacy policy names the host
-(`hostingProvider` in the config), so update it if you choose a different one.
+The site runs on the Azure VM `core-apps` (74.248.39.180, Poland), served by nginx as plain files
+from `/var/www/kastrel/current`. There is no app server and no CDN.
+
+```bash
+/Volumes/RomanSSD/Doppler/code/doppler-infra/azure/kastrel/core-apps/deploy.sh
+```
+
+The script builds, refuses to continue if placeholder text is left in `dist/`, uploads the build
+through `az vm run-command` (SSH on that VM answers one office IP only), and swaps
+`/var/www/kastrel/current` to the new release. The five newest releases are kept in
+`/var/www/kastrel/releases`; to undo a deploy, point `current` back at the previous one.
+
+The nginx site is `kastrel.conf` in the same infra folder: `try_files $uri $uri/ =404`,
+`error_page 404 /404.html`, `www` and HTTP redirect to `https://kastrel.xyz`. The certificate is
+Let's Encrypt over HTTP-01 (`/var/www/letsencrypt`), renewed by certbot's timer. DNS is at Namecheap:
+`A @` and `A www` point at the VM. kastrel.xyz has no mailboxes: every contact address on the site
+is support@simnetiq.com (`supportEmail`, `privacyEmail`, `securityEmail` in the config).
+
+The privacy policy names the host (`hostingProvider` in the config) and says access logs are kept
+for up to 30 days (nginx logrotate keeps 14). Update the policy first if either changes.

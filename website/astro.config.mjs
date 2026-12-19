@@ -3,9 +3,10 @@ import { site, placeholders } from './src/site.config.mjs';
 
 const missing = placeholders();
 if (missing.length) {
-  console.warn(
-    `\n[kastrel] Not ready to go live. Fill in these values in src/site.config.mjs: ${missing.join(', ')}\n`,
-  );
+  throw new Error(`[kastrel] Fill in these values in src/site.config.mjs before building: ${missing.join(', ')}`);
+}
+if (!site.downloadUrl) {
+  console.warn('\n[kastrel] downloadUrl is empty: the site shows "Coming soon" instead of an App Store button.\n');
 }
 
 export default defineConfig({

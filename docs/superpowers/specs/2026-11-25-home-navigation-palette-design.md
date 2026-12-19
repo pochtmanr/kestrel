@@ -1,3 +1,5 @@
+> Superseded on 2026-11-28: the home now has a native large "Wallet" title and a wallet button that opens Settings (see `WalletView.swift`).
+
 # Kestrel: single-stack home, zoom cards, "Slate & Ember" palette
 
 ## Context

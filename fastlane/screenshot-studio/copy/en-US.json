@@ -12,11 +12,11 @@
   "receive": {
     "eyebrow": "Receive",
     "title": "Get paid with a QR code",
-    "body": "Share your TRON address or ask for an exact amount. Receiving is free."
+    "body": "Share your TRON address or ask for an exact amount in USDT or TRX."
   },
   "activity": {
     "eyebrow": "Activity",
-    "title": "See where your money goes",
+    "title": "See where your USDT goes",
     "body": "Charts, insights and top counterparties, worked out on your device from your own history."
   },
   "coin": {
@@ -42,6 +42,6 @@
   "welcome": {
     "eyebrow": "No account",
     "title": "Twelve words. One PIN. Done.",
-    "body": "Create a wallet or restore one with your recovery phrase. Nobody else can move your money."
+    "body": "Create a wallet or restore one with your recovery phrase. Simnetiq never holds your keys."
   }
 }

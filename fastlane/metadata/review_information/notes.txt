@@ -2,7 +2,7 @@ Kastrel Wallet is a self-custody (non-custodial) wallet for USDT and TRX on the 
 
 How to review:
 1. Launch the app and tap "Create a new wallet".
-2. The app shows a 12-word recovery phrase. Please note the words down (a screenshot or a note is fine for the review), then tap "I've written them down".
+2. The app shows a 12-word recovery phrase. Please note the words down (a screenshot or a note is fine for the review; the app will warn you about the screenshot, which is expected), then tap "I've written them down".
 3. The app asks for three of the words by their position, for example "Word 4". Tap the right word for each. A wrong pick only asks again, and "Show the words again" goes back to the phrase.
 4. Create a 6-digit PIN and enter it again to confirm. The app then offers Face ID; either choice is fine.
 5. You are now on the home screen of a new, empty wallet on TRON mainnet.
@@ -14,9 +14,21 @@ What can be reviewed without funds:
 - Currencies: USDT and TRX price charts, market stats and the coin screens. Bitcoin is listed for its price, chart and price alerts only: the wallet cannot hold, send or receive Bitcoin, and the app says so on that screen. Nothing is bought, sold or exchanged in the app.
 - Activity: the empty state, charts, filters and search (they fill in once the wallet has transfers).
 - Widgets: add the Kastrel balance widget to the Home Screen or Lock Screen.
-- Settings: viewing the recovery phrase (after the PIN), changing the PIN, Face ID, and erasing the wallet from this device.
+- Settings: Security > "Show recovery phrase" (after the PIN), "Change PIN", Face ID, and "Remove wallet", which erases the wallet from this device.
 - Restore: on a fresh install, "I already have a wallet" accepts an existing 12- or 24-word phrase.
 
 Network access: balances, history and transfers come directly from the public TRON network through TronGrid; market prices come from CoinGecko, and the 5-year price chart from Kraken's public market data. The recovery phrase, keys and PIN are stored only in the device Keychain and are never sent to any server.
 
-A real transfer needs USDT plus about 7-14 TRX for the network fee, so the broadcast step itself cannot be completed with an empty wallet.
+Network fee: TRON's own fee for a transfer's energy and bandwidth, burnt from the user's TRX on sending (receiving is free). Simnetiq takes none of it. About 7-14 TRX; see Settings > Network fees.
+
+Developer (Guideline 3.1.5): Kastrel Wallet is published by Simnetiq Ltd, a company registered in England and Wales (no. 16861177), enrolled in the Apple Developer Program as an organisation. The app is a non-custodial wallet only (3.1.5(i)). It is not an exchange: there is no buy, sell, swap, staking, earning or fiat feature, no in-app purchase and no mining. Simnetiq Ltd never holds users' keys or funds and does not transmit value for them: each transfer is signed on the device and sent by the user to the public TRON network. Simnetiq Ltd charges no fee and earns nothing from transfers; the only cost is the TRON network fee, paid in TRX to the network.
+
+Legal: Terms of Use https://kastrel.xyz/terms/, Privacy Policy https://kastrel.xyz/privacy/, risk disclosure https://kastrel.xyz/risks/. They are linked on the first screen and in Settings.
+
+Age: the Terms require users to be 18 or older, the first screen says so, and the age rating is set to 18+.
+
+Availability: all storefronts except China mainland and Russia.
+
+Support: by the website and email. An in-app support chat exists in the code but is not enabled in this version, so no chat button is shown.
+
+Notifications: used only for price alerts the user sets; they are local, with no push server.

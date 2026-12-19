@@ -7,7 +7,7 @@
 | Audience | International, English UI at launch |
 | Name | **Kestrel** in code, **Kastrel** to users and **Kastrel – Self-Custody Wallet** on the App Store (kastrel.xyz; the code name was chosen 2026-11-25). Nearby names exist: "Kestrl – Ethical Finance" (Kestrl LTD) and a Solana DeFi product called Kestrel. **Run a trademark search before submission** |
 | IDs | `com.simnetiq.kestrel` (+ `.widget`, `.tests`), app group `group.com.simnetiq.kestrel`, no URL scheme, team `F7YY9U667A` |
-| Version | 1.0.0 (1) |
+| Version | 1.0.0 (3) |
 
 ## Done (2026-11-25): foundation
 - [x] Forked with history into `/Volumes/RomanSSD/kestrel-wallet-ios`. **No git remote yet:** add one.

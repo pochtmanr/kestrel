@@ -15,8 +15,12 @@ struct NetworkFeeInfoView: View {
     /// that holds USDT at the low end, to one that holds none at the high end.
     private var typicalFee: ClosedRange<Int64> { FeeEstimate.typicalRange(parameters: parameters) }
     /// The dearer case in dollars: nobody is surprised by paying less.
-    private var feeUSD: Double? {
-        app.prices[.trx].map { Double(typicalFee.upperBound) / 1_000_000 * $0.usd }
+    /// The same range in dollars: both ends, so the dearer case (a recipient
+    /// with no USDT yet) doesn't read as the price of every transfer.
+    private var feeUSD: ClosedRange<Double>? {
+        app.prices[.trx].map { price in
+            Double(typicalFee.lowerBound) / 1_000_000 * price.usd ... Double(typicalFee.upperBound) / 1_000_000 * price.usd
+        }
     }
     /// Transfers a 30 TRX top-up pays for, counted at the dearer case.
     private var topUpTransfers: Int { Int(Self.topUpSun / max(typicalFee.upperBound, 1)) }
@@ -70,7 +74,7 @@ struct NetworkFeeInfoView: View {
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
                 if let feeUSD {
-                    Text("up to about \(USDPrice.format(feeUSD)) at today's price")
+                    Text("about \(USDPrice.format(feeUSD.lowerBound)) to \(USDPrice.format(feeUSD.upperBound)) at today's TRX price")
                         .font(.footnote.monospacedDigit())
                         .foregroundStyle(Theme.Palette.textSecondary)
                 }

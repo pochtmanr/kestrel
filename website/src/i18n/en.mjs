@@ -75,7 +75,7 @@ export default {
     staysTitle: 'Stays on your device',
     stays: [
       'Your recovery phrase and keys, in the device Keychain',
-      'Your PIN, stored as a salted hash',
+      'Your PIN is never stored: it encrypts the recovery phrase',
       'Your transfer notes and address names',
       'A cached copy of your history',
     ],

@@ -1,8 +1,8 @@
 // The one place for facts that appear across the site and the legal pages.
 // Legal pages and UI strings reference these as {{key}} tokens.
 //
-// Anything that still starts with "[TO ADD" is a placeholder: the build prints a warning
-// for each one, and the site must not go live until they are all filled in.
+// Anything that still starts with "[TO ADD" is a placeholder, and the build fails on it:
+// the text would otherwise be printed in the footer and the legal pages.
 
 export const site = {
   url: 'https://kastrel.xyz',
@@ -11,23 +11,23 @@ export const site = {
 
   // Company (UK trading disclosures: these appear in the footer of every page).
   company: 'Simnetiq Ltd',
-  registeredIn: 'England and Wales', // confirm against the certificate of incorporation
-  companyNumber: '[TO ADD: company number]',
-  registeredOffice: '[TO ADD: registered office address]',
+  registeredIn: 'England and Wales',
+  companyNumber: '16861177',
+  registeredOffice: '2 Frederick Street, Kings Cross, London, WC1X 0ND, United Kingdom',
 
-  // Contact. Create these mailboxes before launch.
-  supportEmail: 'support@kastrel.xyz',
-  privacyEmail: 'privacy@kastrel.xyz',
-  securityEmail: 'security@kastrel.xyz',
+  // Contact. One company mailbox for everything: kastrel.xyz has no mailboxes of its own.
+  supportEmail: 'support@simnetiq.com',
+  privacyEmail: 'support@simnetiq.com',
+  securityEmail: 'support@simnetiq.com',
 
   // TestFlight or App Store link. While empty, the site shows "Coming soon" instead of a button.
   downloadUrl: '',
 
   // Shown in the privacy policy as the processor that serves this website.
-  hostingProvider: 'Vercel Inc.',
+  hostingProvider: 'Microsoft Azure',
 
   // Legal pages: bump when the text changes in substance.
-  lastUpdated: { en: '27 November 2026', ru: '27 ноября 2026 г.', zh: '2026年11月27日' },
+  lastUpdated: { en: '28 November 2026', ru: '28 ноября 2026 г.', zh: '2026年11月28日' },
 
   // Facts quoted in copy. Keep in step with the app (FeeEstimate.typicalRange in FeeEstimate.swift).
   networkFee: '7–14 TRX',
@@ -46,9 +46,7 @@ export const guideSlugs = ['about', 'fees', 'help'];
 export const pageSlugs = [...legalSlugs, ...guideSlugs];
 
 export function placeholders() {
-  const missing = Object.entries(site)
+  return Object.entries(site)
     .filter(([, v]) => typeof v === 'string' && v.startsWith('[TO ADD'))
     .map(([k]) => k);
-  if (!site.downloadUrl) missing.push('downloadUrl');
-  return missing;
 }

@@ -1,1 +1,1 @@
-Self-custody USDT on TRON
+Send and receive USDT on TRON

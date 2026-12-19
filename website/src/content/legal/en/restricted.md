@@ -16,7 +16,7 @@ You may not use the app if you are located in, resident in, or organised under t
 - the Crimea, Donetsk and Luhansk regions
 - mainland China
 
-We may also choose not to make the app available in the App Store of other countries.
+Separately, the app is not distributed in every country's or region's App Store, and we may change where it is listed at any time. A country missing from the App Store is not by that fact a restricted territory, but you remain responsible for the rules where you live.
 
 ## Sanctioned persons
 

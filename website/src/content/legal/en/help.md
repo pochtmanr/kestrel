@@ -53,7 +53,7 @@ Install the app on the new device, restore the wallet with your recovery phrase 
 
 ### I forgot my PIN. Can you reset it?
 
-No. We cannot reset or look up a PIN. If Face ID or Touch ID is turned on, unlock with it and set a new PIN in Settings → Security → Change PIN. Otherwise the wallet can only be restored from your recovery phrase.
+No. We cannot reset or look up a PIN, and changing the PIN in the app needs the current one. If Face ID or Touch ID is turned on, unlock with it, check that you have your recovery phrase (Settings → Security → Show recovery phrase), then use Settings → Remove wallet and restore the wallet with the phrase, choosing a new PIN. If it is not turned on, delete the app, install it again, choose to remove the wallet saved by the earlier install, and restore from your recovery phrase. Without the phrase the wallet cannot be restored.
 
 ### How does Face ID work in the app?
 

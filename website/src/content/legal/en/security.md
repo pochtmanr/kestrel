@@ -7,7 +7,7 @@ description: How {{appName}} protects your keys, and how to report a vulnerabili
 
 - **Keys stay on the device.** The recovery phrase is created on your iPhone or iPad and stored in the iOS Keychain. It is restricted to that device, is not synced to iCloud, and is readable only while the device is unlocked.
 - **Signing happens locally.** Transfers are signed on the device. Only the signed transaction is sent to the network.
-- **The app locks.** A 6-digit PIN, with optional Face ID, protects the app. The PIN is stored only as a salted hash. The app locks when it goes to the background and hides its content in the app switcher.
+- **The app locks.** A 6-digit PIN, with optional Face ID, protects the app. The PIN itself is not stored: it encrypts the recovery phrase, and repeated wrong attempts are delayed. The app locks when it goes to the background and hides its content in the app switcher.
 - **Nothing to breach on our side.** There are no accounts and we run no server that stores wallets, keys or balances.
 - **No third-party tracking code.** The app contains no analytics or advertising software.
 

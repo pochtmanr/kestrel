@@ -91,7 +91,6 @@ class DrivenTestCase: XCTestCase {
 
     func openSecuritySettings() {
         waitFor(app.buttons["Main wallet"]).tap()
-        waitFor(app.buttons["Settings"]).tap()
         waitFor(app.buttons["Security"]).tap()
         waitFor(app.navigationBars["Security"])
     }

@@ -137,7 +137,7 @@ Our [privacy policy](/privacy/) explains what data is involved in using the app 
 
 ## 15. Ending these terms
 
-You can stop using the app at any time by deleting it. We may stop offering the app, or stop offering it to you, at any time, including where we believe you have breached these terms or where the law requires it. Because we never hold your funds, ending these terms does not affect them. Sections that by their nature should continue (including sections 2, 8, 12 and 17) continue to apply.
+You can stop using the app at any time by deleting it. Deleting the app does not remove the wallet from the device's Keychain. To remove it, use Settings → Remove wallet first. Neither step affects funds on the TRON network, and removing the wallet cannot be undone without your recovery phrase. We may stop offering the app, or stop offering it to you, at any time, including where we believe you have breached these terms or where the law requires it. Because we never hold your funds, ending these terms does not affect them. Sections that by their nature should continue (including sections 2, 8, 12 and 17) continue to apply.
 
 ## 16. Changes to these terms
 
@@ -153,7 +153,15 @@ Please contact us first at [{{supportEmail}}](mailto:{{supportEmail}}). We will 
 
 ## 18. Apple
 
-The app is distributed through Apple's App Store. These terms are between you and us, not Apple. Apple is not responsible for the app or its content, has no obligation to provide support for it, and is not responsible for claims relating to it. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you. You must also follow the App Store's terms.
+The app is distributed through Apple's App Store. These terms are between you and {{company}} only, not Apple. We, not Apple, are solely responsible for the app and its content.
+
+- **Maintenance and support.** We are responsible for any maintenance and support of the app. Apple has no obligation to provide maintenance or support for it.
+- **Warranty.** We are responsible for any warranty that applies to the app and has not been effectively disclaimed. If the app fails to conform to an applicable warranty, you may notify Apple, and Apple will refund the purchase price, if any. To the maximum extent the law permits, Apple has no other warranty obligation for the app.
+- **Claims.** We, not Apple, are responsible for addressing any claim by you or a third party relating to the app or your use of it, including product liability claims, claims that the app fails to meet a legal or regulatory requirement, and claims under consumer protection, privacy or similar law.
+- **Intellectual property.** If a third party claims that the app, or your use of it, infringes its intellectual property rights, we, not Apple, are responsible for investigating, defending, settling and discharging that claim.
+- **Legal compliance.** You confirm that you are not located in a country that is subject to a US Government embargo or that the US Government has designated a "terrorist supporting" country, and that you are not on any US Government list of prohibited or restricted parties.
+- **Third-party terms.** You must comply with any third-party terms that apply when you use the app, such as your mobile data agreement and the App Store's terms.
+- **Apple's rights.** Apple and its subsidiaries are third-party beneficiaries of these terms. Once you accept them, Apple has the right, and is deemed to have accepted the right, to enforce them against you.
 
 ## 19. General
 

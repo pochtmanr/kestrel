@@ -34,9 +34,9 @@ The app stores the following on your device only. We cannot see or retrieve any 
 
 | Data | Where it is kept |
 |---|---|
-| Recovery phrase | iOS Keychain, on this device only, with no iCloud sync |
-| PIN | iOS Keychain, as a salted hash |
-| Face ID setting | iOS Keychain |
+| Recovery phrase | iOS Keychain, encrypted with a key derived from your PIN, on this device only, with no iCloud sync |
+| PIN | Not stored. It is the key that unlocks the recovery phrase; only a count of wrong attempts is kept, in the Keychain |
+| Face ID | If you turn it on, a second copy of the recovery phrase in the Keychain, which iOS releases only after Face ID or Touch ID |
 | Wallet address, balances and recent transfers | App storage shared with the app's widget |
 | Transaction history cache | A file in the app's storage |
 | Notes on transfers, address names, price alerts | App settings |
@@ -44,7 +44,9 @@ The app stores the following on your device only. We cannot see or retrieve any 
 
 **Camera.** The app uses the camera only to scan a wallet address from a QR code. Images are processed on the device and are not saved or sent anywhere.
 
-**Notifications.** If you set a price alert, the app asks for permission to show notifications. Alerts are checked and delivered on your device. We do not operate a notification server, and no push token is sent to us.
+**Notifications.** If you set a price alert, the app asks for permission to show notifications. Alerts are checked and delivered on your device, sometimes in the background. We do not operate a notification server, and no push token is sent to us.
+
+**Clipboard.** The app reads the clipboard only when you paste an address. What it copies (an address, or the recovery phrase if you choose to copy it) is marked as local to the device and expires automatically.
 
 ## 4. Data that leaves your device
 
@@ -52,13 +54,13 @@ The app connects directly from your device to the services below. These requests
 
 | Service | What it receives | Why |
 |---|---|---|
-| **TronGrid** (TRON network API) | Your public wallet address, the transfers you sign and broadcast, and your IP address | To read your balance and history, estimate network fees, and send your transfers to the TRON network |
+| **TronGrid** (TRON network API) | Your public wallet address, the recipient address and amount of a transfer you are preparing (to estimate the fee and build it), the signed transfer you broadcast, and your IP address | To read your balance and history, estimate network fees, and send your transfers to the TRON network |
 | **CoinGecko** | The names of the coins (USDT, TRX, BTC) and your IP address. Never your wallet address | To show prices and charts |
 | **Kraken** (public market data) | The names of the coins and your IP address. Never your wallet address | To show long-range price charts |
 | **Tronscan** | The transaction you choose to view, and your IP address | Only when you tap a link to see a transaction in your browser |
 | **Apple** | Whatever Apple collects when you download and use apps from the App Store | Distribution of the app. If you have agreed to share analytics with developers in iOS settings, Apple gives us aggregated, anonymous usage and crash statistics |
 
-Requests to TronGrid include an app-wide key that is the same for every user. It does not identify you. The app's widget makes the same balance requests to TronGrid in the background so that it can stay up to date.
+Requests to TronGrid include an app-wide key that is the same for every user. It does not identify you. The app's widget makes the same balance requests to TronGrid in the background so that it can stay up to date. If you have set a price alert, the app also asks CoinGecko for prices from time to time in the background. These requests contain coin names only.
 
 Because TronGrid sees both your IP address and your wallet address, it is technically able to associate them. If this matters to you, be aware of it before using the app.
 
@@ -70,7 +72,7 @@ Transfers on the TRON network are public and permanent. Anyone can see the addre
 
 The site is static. It sets **no cookies**, uses no analytics, and loads no fonts, scripts or images from third parties. For this reason it does not show a cookie banner.
 
-Our hosting provider, {{hostingProvider}}, processes standard server logs on our behalf when you load a page: your IP address, browser type, the page requested and the time. We use these only to deliver the site and keep it secure.
+The site is served from a server we operate, hosted by {{hostingProvider}} in the European Union (Poland). When you load a page, the web server records a standard access log: your IP address, browser type, the page requested and the time. We use these only to deliver the site and keep it secure. {{hostingProvider}} acts as our processor.
 
 ## 7. When you contact us
 
@@ -101,7 +103,7 @@ Because the wallet is self-custody, we hold no keys, balances or transaction rec
 
 ## 10. International transfers
 
-Our providers may process data outside the United Kingdom and the European Economic Area, including in the United States. Where they do, we rely on a UK or EU adequacy decision or on approved standard contractual clauses.
+The website is hosted in the European Union. Our email provider may process data outside the United Kingdom and the European Economic Area, including in the United States. Where data is transferred outside the UK or the EEA, we rely on a UK or EU adequacy decision or on approved standard contractual clauses.
 
 The services in section 4 are contacted directly by your device and may be located anywhere in the world.
 
@@ -110,8 +112,8 @@ The services in section 4 are contacted directly by your device and may be locat
 | Data | Kept for |
 |---|---|
 | Emails and support requests | Up to 24 months after the last message, unless we need them longer to deal with a dispute or a legal duty |
-| Website server logs | A short period set by our hosting provider, normally no more than 30 days |
-| Data on your device | Until you erase the wallet or delete the app (see section 13) |
+| Website server logs | Up to 30 days, then deleted automatically |
+| Data on your device | Until you remove the wallet (see section 13) |
 
 ## 12. Your rights
 
@@ -123,7 +125,7 @@ You can complain to the UK Information Commissioner's Office at [ico.org.uk](htt
 
 ## 13. Deleting your data
 
-- **On your device.** In the app, go to Settings and choose to erase the wallet. This removes the recovery phrase, PIN, wallet data and history from the device. Do this before deleting the app, because iOS can keep Keychain items after an app is removed. Erasing the wallet does not affect your funds, which remain on the TRON network and can be restored with your recovery phrase.
+- **On your device.** In the app, go to Settings → Remove wallet. This removes the recovery phrase, PIN, wallet data and history from the device. Price alerts and display preferences stay until you delete the app. Do this before deleting the app, because iOS can keep Keychain items after an app is removed. Removing the wallet does not affect your funds, which remain on the TRON network and can be restored with your recovery phrase.
 - **Held by us.** Email [{{privacyEmail}}](mailto:{{privacyEmail}}) to ask us to delete your correspondence.
 - **On the blockchain.** Transactions cannot be deleted by anyone.
 
@@ -135,9 +137,9 @@ The app and the site are for adults aged {{minAge}} or over. We do not knowingly
 
 Secrets are stored in the iOS Keychain, restricted to the device and available only while it is unlocked. The app locks behind a PIN, with optional Face ID, and hides its content in the app switcher. Transfers are signed on the device, and only the signed transaction is sent to the network. No system is perfectly secure, and you are responsible for protecting your device and your recovery phrase.
 
-## 16. Features that are not active yet
+## 16. A feature that is not active yet
 
-The app contains groundwork for two features that are **not currently switched on**: push notifications for incoming transfers, and an in-app support chat. Neither sends any data today. If we introduce either one, it would involve new data (for example, linking a wallet address to a notification token), and we will update this policy before it starts.
+The app contains an in-app support chat that is **not switched on**. It sends no data today. If we switch it on, messages you write would go to our support chat provider, and we will update this policy before that happens.
 
 ## 17. Changes to this policy
 

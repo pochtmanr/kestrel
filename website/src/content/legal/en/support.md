@@ -3,7 +3,7 @@ title: Support
 description: How to get help with {{appName}}, and what we can and cannot do.
 ---
 
-Email us at **[{{supportEmail}}](mailto:{{supportEmail}})**. We answer in English, Russian and Chinese, usually within two working days.
+Email us at **[{{supportEmail}}](mailto:{{supportEmail}})**. We answer in English, Russian and Simplified Chinese, usually within two working days.
 
 > **We will never ask for your recovery phrase.**
 > Not by email, not in a chat, not on social media. Anyone who asks for your recovery phrase, your PIN or a "test transfer" is trying to steal your funds. This email address is our only support channel.
@@ -41,7 +41,7 @@ Look up the transaction ID on Tronscan. If it shows as confirmed, the funds are 
 You need TRX in the same wallet to pay the TRON network fee. Send some TRX to your address and try again.
 
 **I forgot my PIN.**
-Erase the wallet in the app and restore it with your recovery phrase, then choose a new PIN.
+We cannot reset it. Remove the wallet (Settings → Remove wallet if you can unlock with Face ID; otherwise delete and reinstall the app and choose to remove the saved wallet), then restore it with your recovery phrase and choose a new PIN.
 
 **I lost my phone.**
 Install the app on a new device and restore the wallet with your recovery phrase. Without the phrase, the wallet cannot be restored.
@@ -51,7 +51,7 @@ We cannot retrieve it. If it was sent to an exchange, the exchange may be able t
 
 ## Deleting your data
 
-To remove everything the app stores, erase the wallet in Settings, then delete the app. To ask us to delete emails you sent us, write to [{{privacyEmail}}](mailto:{{privacyEmail}}). See the [privacy policy](/privacy/) for details.
+To remove everything the app stores, use Settings → Remove wallet, then delete the app. To ask us to delete emails you sent us, write to [{{privacyEmail}}](mailto:{{privacyEmail}}). See the [privacy policy](/privacy/) for details.
 
 ## Security problems
 

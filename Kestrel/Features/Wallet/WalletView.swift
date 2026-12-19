@@ -45,7 +45,6 @@ struct WalletView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.isSplitShell) private var isSplitShell
     @AppStorage(SharedWallet.hideBalanceKey, store: SharedWallet.defaults) private var hideBalance = false
-    @State private var copied = false
     @State private var showSupport = false
     @State private var detail: TokenTransfer?
     @State private var path: [HomeRoute] = []
@@ -55,16 +54,11 @@ struct WalletView: View {
     @MainActor private static var debugRouteApplied = false
     #endif
     static let sendZoomID = "send"
-    private static var keepsBarForSidebarToggle: Bool {
-        if #available(iOS 18, *) { false } else { true }
-    }
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 14) {
-                    // Wide screens: the tab bar carries the wallet and Settings, so the row is only the support button.
-                    if !isSplitShell || SupportConfig.isChatConfigured { header }
                     // Wide screens: balance and actions beside activity and coins.
                     AdaptiveColumns(leadingFraction: 0.5) {
                         balance
@@ -82,8 +76,11 @@ struct WalletView: View {
             .scrollIndicators(.hidden)
             .background(Theme.Palette.background)
             .background(alignment: .top) { accentGlow }
-            // iOS 17's sidebar toggle lives in this bar: hiding it there strands the sidebar.
-            .toolbar(Self.keepsBarForSidebarToggle && isSplitShell ? .visible : .hidden, for: .navigationBar)
+            .navigationTitle("Wallet")
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar(.visible, for: .navigationBar)
+            .toolbar { homeToolbar }
+            .sheet(isPresented: $showSupport) { SupportChatSheet() }
             .navigationDestination(for: HomeRoute.self) { route in
                 RouteDestination(route: route).zoomDestination(id: route, in: zoom)
             }
@@ -131,59 +128,28 @@ struct WalletView: View {
 
     // MARK: Header and balance
 
-    /// One control for "who am I" and "where are my settings": the wallet's
-    /// disc in a glass pill, opening a menu. The address text left the header
-    /// so the balance owns the top of the screen; the menu keeps it one tap away.
-    private var header: some View {
-        HStack(spacing: 12) {
-            // The sidebar carries the wallet and Settings on wide screens.
-            if !isSplitShell { walletMenu }
-            Spacer(minLength: 8)
-            SupportButton { showSupport = true }
+    /// The home wears the same large title as Activity and Currencies. The
+    /// wallet button opposite it goes straight to Settings, where the address
+    /// and everything about this wallet live. Wide screens have Settings as a tab.
+    @ToolbarContentBuilder
+    private var homeToolbar: some ToolbarContent {
+        if SupportConfig.isChatConfigured {
+            ToolbarItem(placement: .topBarTrailing) {
+                SupportButton(inToolbar: true) { showSupport = true }
+            }
         }
-        .padding(.top, 8)
-        .sheet(isPresented: $showSupport) { SupportChatSheet() }
-    }
-
-    private var walletMenu: some View {
-        let address = app.address ?? ""
-        return Menu {
-            Section("Main wallet") {
-                Button(action: copyAddress) {
-                    Text("Copy address")
-                    Text(verbatim: address.shortAddress)
-                    Image(systemName: "doc.on.doc")
+        if !isSplitShell {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    Haptics.tap()
+                    open(.settings)
+                } label: {
+                    Image(systemName: "wallet.bifold")
                 }
-                .disabled(app.address == nil)
+                .accessibilityLabel("Main wallet")
+                .accessibilityHint("Opens Settings")
             }
-            Button {
-                Haptics.tap()
-                open(.settings)
-            } label: {
-                Label("Settings", systemImage: "gearshape")
-            }
-        } label: {
-            HStack(spacing: 6) {
-                WalletBadge(address: address, size: 36)
-                // Swaps to a tick for a moment after a copy: the menu is gone
-                // by then, so the pill is where the confirmation can live.
-                Image(systemName: copied ? "checkmark" : "chevron.down")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(copied ? Theme.Palette.positive : Theme.Palette.textSecondary)
-                    .contentTransition(.symbolEffect(.replace))
-                    .frame(minWidth: 14)
-            }
-            .padding(.leading, 4)
-            .padding(.trailing, 10)
-            .frame(minHeight: 44)
-            .chromeGlass(in: .capsule)
-            .contentShape(.capsule)
         }
-        .menuStyle(.button)
-        .buttonStyle(.plain)
-        .accessibilityLabel("Main wallet")
-        .accessibilityValue(copied ? Text("Address copied") : Text(verbatim: address.shortAddress))
-        .accessibilityHint("Copy your address or open Settings")
     }
 
     private var balance: some View {
@@ -229,10 +195,10 @@ struct WalletView: View {
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
-        .padding(.top, 22)
+        .padding(.top, Theme.Spacing.s)
         .padding(.bottom, 18)
         .animation(.snappy, value: app.usdtUnits)
-        .accessibilityLabel(hideBalance ? "Balance hidden" : "Total balance \(USDT.format(units: app.usdtUnits)) dollars")
+        .accessibilityLabel(hideBalance ? "Balance hidden" : "Total balance \(USDT.format(units: app.usdtUnits)) USDT")
         .accessibilityHint(hideBalance ? "Shows your balance" : "Hides your balance")
     }
 
@@ -481,17 +447,6 @@ struct WalletView: View {
         case .currencies: app.selectedTab = .currencies
         case .settings: app.selectedTab = .settings
         default: path.append(route)
-        }
-    }
-
-    private func copyAddress() {
-        guard let address = app.address else { return }
-        Clipboard.copy(address)
-        withAnimation(.snappy) { copied = true }
-        AccessibilityNotification.Announcement(tr("Address copied")).post()
-        Task {
-            try? await Task.sleep(for: .seconds(1.5))
-            withAnimation(.snappy) { copied = false }
         }
     }
 }

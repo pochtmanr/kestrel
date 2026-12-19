@@ -44,6 +44,7 @@ struct ActivityView: View {
                 .scrollDismissesKeyboard(.immediately)
                 .background(Theme.Palette.background)
                 .navigationTitle("Activity")
+            .navigationBarTitleDisplayMode(.large)
                 .refreshable {
                     await app.refresh()
                     await app.activity.ensureCoverage(since: coverageTarget(start: snapshot.start))

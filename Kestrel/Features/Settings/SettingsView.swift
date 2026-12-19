@@ -59,7 +59,7 @@ struct SettingsView: View {
                     if let terms = SupportConfig.terms {
                         SettingsDivider()
                         Link(destination: terms) {
-                            SettingsRow(title: "Terms of Service", symbol: "doc.text.fill", color: Theme.Palette.accent, external: true)
+                            SettingsRow(title: "Terms of Use", symbol: "doc.text.fill", color: Theme.Palette.accent, external: true)
                         }
                     }
                 }

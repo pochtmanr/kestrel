@@ -72,7 +72,7 @@ end
 
 # deliver uploads whatever text it finds, so a TODO placeholder would end up on the store page.
 def ensure_no_placeholders!(metadata_path)
-  hits = Dir[File.join(metadata_path, "**", "*.txt")].select { |f| File.read(f).include?("TODO") }
+  hits = Dir[File.join(metadata_path, "**", "*.txt")].select { |f| File.read(f).match?(/TODO|\[TO ADD/) }
   UI.user_error!("Placeholder text left in: #{hits.join(', ')}") unless hits.empty?
 end
 
